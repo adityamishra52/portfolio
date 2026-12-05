@@ -38,7 +38,7 @@ function Navbar({ theme, onThemeToggle }) {
             <span className="block truncate text-sm font-black text-slate-950 dark:text-white sm:text-base">
               {profile.name}
             </span>
-            <span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">MERN Developer</span>
+            <span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">{profile.role}</span>
           </span>
         </Link>
 

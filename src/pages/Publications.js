@@ -219,14 +219,11 @@ function Publications() {
           <div className="grid gap-6">
             {publications.map((paper, index) => (
               <motion.article className="glass-card p-6 md:p-8" key={paper.title} {...staggerCard(index)}>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex rounded-full bg-teal-500/10 px-3 py-1 text-xs font-black text-teal-700 dark:text-teal-300">
-                    {paper.year}
-                  </span>
-                  <span className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                    Journal Article
-                  </span>
-                </div>
+                <span className="inline-flex items-center gap-2 rounded-full bg-teal-500/10 px-3 py-1 text-xs font-black uppercase tracking-wide text-teal-700 dark:text-teal-300">
+                  Journal Article
+                  <span aria-hidden="true">&middot;</span>
+                  {paper.year}
+                </span>
                 <h3 className="mt-4 text-2xl font-black leading-snug text-slate-950 dark:text-white">{paper.title}</h3>
                 <p className="mt-3 text-sm font-semibold text-slate-600 dark:text-slate-300">
                   {paper.authors} &middot; <em>{paper.journal}</em>, Vol. {paper.volume}, Issue {paper.issue}, pp. {paper.pages}
@@ -286,12 +283,11 @@ function Publications() {
                 <span className="pointer-events-none absolute inset-y-0 left-0 w-2 rounded-l-sm bg-gradient-to-r from-black/40 to-transparent" aria-hidden="true" />
               </a>
               <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex rounded-full bg-rose-500/10 px-3 py-1 text-xs font-black text-rose-700 dark:text-rose-300">
-                    {book.format}
-                  </span>
-                  <span className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">{book.genre}</span>
-                </div>
+                <span className="inline-flex items-center gap-2 rounded-full bg-teal-500/10 px-3 py-1 text-xs font-black uppercase tracking-wide text-teal-700 dark:text-teal-300">
+                  {book.format}
+                  <span aria-hidden="true">&middot;</span>
+                  {book.genre}
+                </span>
                 <h3 className="mt-4 text-3xl font-black leading-tight text-slate-950 dark:text-white">{book.title}</h3>
                 <p className="mt-1 text-base font-bold text-teal-700 dark:text-teal-300">{book.subtitle}</p>
                 <blockquote className="mt-5 flex gap-3 border-l-4 border-teal-500 pl-4 text-lg font-semibold italic text-slate-700 dark:text-slate-200">

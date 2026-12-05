@@ -61,7 +61,7 @@ function Skills() {
       <SEO
         title="Aditaya Skills"
         path="/skills"
-        description="Skills of Aditaya Kumar Mishra across React, Vite, TanStack Query, Tailwind CSS, Node.js, Express, Python, FastAPI, MongoDB, Supabase, SEO, deployment, AI web app development, testing, and MERN projects."
+        description="Skills of Aditaya Kumar Mishra across React, Vite, TanStack Query, Tailwind CSS, Node.js, Express, Python, FastAPI, MongoDB, Supabase, Docker, AWS SES, polystore architecture, SEO, deployment, AI web app development, testing, and MERN projects."
         keywords={["Aditaya skills", "Aditaya developer skills", "Aditaya React skills", "Aditaya MERN skills", "Aditaya SEO skills"]}
       />
 
