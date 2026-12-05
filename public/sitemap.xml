@@ -138,6 +138,10 @@
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://aditaya-portfolio.vercel.app/books/the-thread-between-us-cover.webp</image:loc>
+      <image:title>The Thread Between Us book cover by Aditaya Kumar Mishra</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://aditaya-portfolio.vercel.app/contact</loc>

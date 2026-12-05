@@ -91,6 +91,7 @@ const publicationsJsonLd = [
     inLanguage: "en",
     description: book.summary,
     url: book.url,
+    image: `${siteUrl}${book.cover}`,
     isPartOf: { "@type": "BookSeries", name: book.series },
     position: book.position,
   })),
@@ -266,15 +267,24 @@ function Publications() {
               key={book.title}
               {...staggerCard(index)}
             >
-              <div
-                className="relative mx-auto flex aspect-[2/3] w-full max-w-[220px] flex-col justify-between overflow-hidden rounded-r-2xl rounded-l-md bg-gradient-to-b from-[#3b1d2e] via-[#a4432a] to-[#2a1420] p-5 text-center text-white shadow-2xl"
-                aria-hidden="true"
+              <a
+                className="group relative mx-auto block w-full max-w-[220px] self-start"
+                href={book.url}
+                target="_blank"
+                rel="noopener"
+                onClick={() => trackEvent("Scholarly", "Book Cover Click", book.title)}
               >
-                <span className="absolute inset-y-0 left-0 w-2 bg-black/30" />
-                <span className="text-[0.6rem] font-black uppercase tracking-[0.25em] text-amber-100/90">{book.series}</span>
-                <span className="font-serif text-2xl font-bold leading-tight">{book.title}</span>
-                <span className="text-[0.6rem] font-black uppercase tracking-[0.2em] text-amber-100/90">{profile.name}</span>
-              </div>
+                <img
+                  src={book.cover}
+                  alt={book.coverAlt}
+                  width="938"
+                  height="1500"
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[938/1500] w-full rounded-r-xl rounded-l-sm object-cover shadow-2xl ring-1 ring-black/10 transition duration-300 group-hover:-translate-y-1 group-hover:shadow-glow"
+                />
+                <span className="pointer-events-none absolute inset-y-0 left-0 w-2 rounded-l-sm bg-gradient-to-r from-black/40 to-transparent" aria-hidden="true" />
+              </a>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex rounded-full bg-rose-500/10 px-3 py-1 text-xs font-black text-rose-700 dark:text-rose-300">

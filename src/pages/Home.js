@@ -309,14 +309,28 @@ function Home() {
                   text: `${scholarlyProfile.books[0].subtitle}. "${scholarlyProfile.books[0].tagline}"`,
                   href: scholarlyProfile.books[0].url,
                   cta: "Amazon Kindle",
+                  image: scholarlyProfile.books[0].cover,
+                  imageAlt: scholarlyProfile.books[0].coverAlt,
                 },
               ].map((item, index) => {
                 const Icon = item.icon;
                 return (
                   <motion.div className="glass-card flex h-full flex-col p-6" key={item.eyebrow} {...staggerCard(index)}>
-                    <div className="inline-grid h-12 w-12 place-items-center rounded-2xl bg-teal-500/10 text-xl text-teal-700 dark:text-teal-300">
-                      <Icon />
-                    </div>
+                    {item.image ? (
+                      <img
+                        src={item.image}
+                        alt={item.imageAlt}
+                        width="938"
+                        height="1500"
+                        loading="lazy"
+                        decoding="async"
+                        className="h-28 w-auto self-start rounded-r-md rounded-l-sm object-cover shadow-soft ring-1 ring-black/10"
+                      />
+                    ) : (
+                      <div className="inline-grid h-12 w-12 place-items-center rounded-2xl bg-teal-500/10 text-xl text-teal-700 dark:text-teal-300">
+                        <Icon />
+                      </div>
+                    )}
                     <span className="mt-5 text-xs font-black uppercase tracking-wide text-teal-700 dark:text-teal-300">{item.eyebrow}</span>
                     <h3 className="mt-2 text-xl font-black leading-snug text-slate-950 dark:text-white">{item.title}</h3>
                     <p className="mt-3 flex-1 text-sm leading-7 text-slate-600 dark:text-slate-300">{item.text}</p>

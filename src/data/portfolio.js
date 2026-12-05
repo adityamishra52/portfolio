@@ -183,6 +183,9 @@ export const scholarlyProfile = {
       format: "Kindle Edition",
       genre: "Contemporary Fiction",
       url: "https://www.amazon.in/dp/B0H4WSLB1D",
+      cover: "/books/the-thread-between-us-cover.webp",
+      coverAlt:
+        "The Thread Between Us book cover by Aditaya Kumar Mishra: a woman silhouetted on a rain-wet rooftop at sunset with a red sari in the foreground",
       tagline: "Some threads tie you together before you know you're holding them.",
       summary:
         "Liora Vale wants to build a textile house where every label carries the name of the woman who wove it. Ronan Kestrel wants to build something his shipping-magnate father can never buy. Forced into a year-long partnership, they fight about fonts, fabric, freight, and fathers, until a red thread, a secret rooftop, and one almost-failed launch night change everything.",

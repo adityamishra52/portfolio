@@ -300,6 +300,7 @@ const routes = [
         genre: "Contemporary Fiction",
         inLanguage: "en",
         url: bookUrl,
+        image: `${siteUrl}/books/the-thread-between-us-cover.webp`,
         isPartOf: { "@type": "BookSeries", name: "The Loomlight Trilogy" },
         position: 1,
       },
@@ -318,6 +319,7 @@ const routes = [
         <h2>Published manuscripts</h2>
         <p>${paperTitle}. A. Mishra. Journal of AI, Software &amp; Web Technologies, 1(1), 3-12, 2026. <a href="${scholarUrl.replace(/&/g, "&amp;")}">Google Scholar profile</a>.</p>
         <h2>Books</h2>
+        <p><img src="/books/the-thread-between-us-cover.webp" alt="The Thread Between Us book cover by Aditaya Kumar Mishra" width="188" height="300" /></p>
         <p>The Thread Between Us: The Loomlight Trilogy, Book One (Kindle Edition, Contemporary Fiction). <a href="${bookUrl}">Read on Amazon Kindle</a>.</p>`,
   },
   {
