@@ -17,6 +17,7 @@ const ProjectDetails = lazy(() => import("./pages/ProjectDetails"));
 const Gallery = lazy(() => import("./pages/Gallery"));
 const Experience = lazy(() => import("./pages/Experience"));
 const Education = lazy(() => import("./pages/Education"));
+const Publications = lazy(() => import("./pages/Publications"));
 const Contact = lazy(() => import("./pages/Contact"));
 const HireMe = lazy(() => import("./pages/HireMe"));
 const Admin = lazy(() => import("./pages/Admin"));
@@ -65,6 +66,7 @@ function AppShell({ theme, onThemeToggle }) {
               <Route path="/projects/:slug" element={<ProjectDetails />} />
               <Route path="/experience" element={<Experience />} />
               <Route path="/education" element={<Education />} />
+              <Route path="/publications" element={<Publications />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/hire-me" element={<HireMe />} />
               <Route path="/gallery" element={<Gallery />} />

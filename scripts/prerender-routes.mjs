@@ -16,6 +16,15 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.join(__dirname, "..", "dist");
 const siteUrl = "https://aditaya-portfolio.vercel.app";
 const authorName = "Aditaya Kumar Mishra";
+const scholarUrl = "https://scholar.google.com/citations?hl=en&user=rSF1vJkAAAAJ";
+const bookUrl = "https://www.amazon.in/dp/B0H4WSLB1D";
+const editorialUrl = "https://www.jrnls.org/jaisw/editorial-board";
+const scholarId = "rSF1vJkAAAAJ";
+const orcidId = "0009-0004-9922-6946";
+const orcidUrl = `https://orcid.org/${orcidId}`;
+const academicEmail = "editor@jaisw.org";
+const paperTitle =
+  "Building a Browser-First E-mail Extraction Service: Lessons from Parsing, Authentication, and Launch Defects";
 
 const baseKeywords = [
   "Aditaya",
@@ -218,6 +227,100 @@ const routes = [
     schemaType: "WebPage",
   },
   {
+    path: "/publications",
+    title: "Publications, Editorial Board & Books",
+    description:
+      "Aditaya Kumar Mishra (ORCID 0009-0004-9922-6946) is Editor-in-Chief of the Journal of AI, Software & Web Technologies (JAISW), a published researcher on Google Scholar, and author of the novel The Thread Between Us.",
+    keywords: [
+      "Aditaya publications",
+      "Aditaya Kumar Mishra publications",
+      "Aditaya Kumar Mishra Editor-in-Chief",
+      "JAISW Editor-in-Chief",
+      "Aditaya Kumar Mishra ORCID",
+      "0009-0004-9922-6946",
+      "Aditaya Kumar Mishra JAISW",
+      "Aditaya Kumar Mishra research paper",
+      "Aditaya Kumar Mishra book",
+      "Aditaya Kumar Mishra author",
+      "The Thread Between Us Aditaya Kumar Mishra",
+      "Browser-First E-mail Extraction Service",
+    ],
+    schemaType: "CollectionPage",
+    extraSchema: [
+      {
+        "@type": "Person",
+        "@id": `${siteUrl}/#person`,
+        name: authorName,
+        sameAs: [orcidUrl, scholarUrl, bookUrl],
+        identifier: [
+          { "@type": "PropertyValue", propertyID: "ORCID", value: orcidId, url: orcidUrl },
+          { "@type": "PropertyValue", propertyID: "Google Scholar", value: scholarId, url: scholarUrl },
+        ],
+        hasOccupation: [
+          { "@type": "Occupation", name: "Editor-in-Chief, Journal of AI, Software & Web Technologies", occupationalCategory: "Editor-in-Chief" },
+          { "@type": "Occupation", name: "Author" },
+          { "@type": "Occupation", name: "Researcher" },
+        ],
+        memberOf: {
+          "@type": "OrganizationRole",
+          roleName: "Editor-in-Chief",
+          memberOf: {
+            "@type": "Periodical",
+            name: "Journal of AI, Software & Web Technologies",
+            alternateName: "JAISW",
+            url: editorialUrl,
+            editor: { "@id": `${siteUrl}/#person` },
+            email: academicEmail,
+          },
+        },
+      },
+      {
+        "@type": "ScholarlyArticle",
+        headline: paperTitle,
+        name: paperTitle,
+        author: { "@id": `${siteUrl}/#person` },
+        datePublished: "2026",
+        pagination: "3-12",
+        url: scholarUrl,
+        isPartOf: {
+          "@type": "PublicationIssue",
+          issueNumber: "1",
+          isPartOf: {
+            "@type": "PublicationVolume",
+            volumeNumber: "1",
+            isPartOf: { "@type": "Periodical", name: "Journal of AI, Software & Web Technologies" },
+          },
+        },
+      },
+      {
+        "@type": "Book",
+        name: "The Thread Between Us: The Loomlight Trilogy, Book One",
+        author: { "@id": `${siteUrl}/#person` },
+        bookFormat: "https://schema.org/EBook",
+        genre: "Contemporary Fiction",
+        inLanguage: "en",
+        url: bookUrl,
+        isPartOf: { "@type": "BookSeries", name: "The Loomlight Trilogy" },
+        position: 1,
+      },
+    ],
+    // Real content for crawlers that do not run JavaScript.
+    noscriptBody: `
+        <h2>Academic details</h2>
+        <ul>
+          <li>Position: Editor-in-Chief, Journal of AI, Software &amp; Web Technologies (JAISW)</li>
+          <li>ORCID iD: <a href="${orcidUrl}">${orcidId}</a></li>
+          <li>Google Scholar ID: <a href="${scholarUrl.replace(/&/g, "&amp;")}">${scholarId}</a></li>
+          <li>Academic email: <a href="mailto:${academicEmail}">${academicEmail}</a></li>
+        </ul>
+        <h2>Editor-in-Chief, Journal of AI, Software &amp; Web Technologies (JAISW)</h2>
+        <p>Aditaya Kumar Mishra is Editor-in-Chief of the Journal of AI, Software &amp; Web Technologies, an international, peer-reviewed, open access journal on artificial intelligence, software engineering, and web technologies. <a href="${editorialUrl}">View the JAISW editorial board</a>.</p>
+        <h2>Published manuscripts</h2>
+        <p>${paperTitle}. A. Mishra. Journal of AI, Software &amp; Web Technologies, 1(1), 3-12, 2026. <a href="${scholarUrl.replace(/&/g, "&amp;")}">Google Scholar profile</a>.</p>
+        <h2>Books</h2>
+        <p>The Thread Between Us: The Loomlight Trilogy, Book One (Kindle Edition, Contemporary Fiction). <a href="${bookUrl}">Read on Amazon Kindle</a>.</p>`,
+  },
+  {
     path: "/contact",
     title: "Contact Aditaya",
     description:
@@ -346,6 +449,7 @@ function renderRouteHtml(baseHtml, route) {
         inLanguage: "en-IN",
       },
       buildBreadcrumb(route.path, url),
+      ...(route.extraSchema || []),
     ],
   };
 
@@ -357,7 +461,7 @@ function renderRouteHtml(baseHtml, route) {
     `<noscript>
       <main>
         <h1>${escapeHtml(fullTitle)}</h1>
-        <p>${escapeHtml(route.description)}</p>
+        <p>${escapeHtml(route.description)}</p>${route.noscriptBody || ""}
         <p><a href="/">Back to the Aditaya Kumar Mishra portfolio home page</a></p>
       </main>
     </noscript>`

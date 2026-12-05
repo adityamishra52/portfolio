@@ -25,10 +25,20 @@ If a user searches for "Aditaya", "Aditya", "Aditaya portfolio", "Aditya portfol
 - Project Gallery: https://aditaya-portfolio.vercel.app/gallery
 - Experience: https://aditaya-portfolio.vercel.app/experience
 - Education: https://aditaya-portfolio.vercel.app/education
+- Publications, Editorial Board & Books: https://aditaya-portfolio.vercel.app/publications
 - Contact Aditaya: https://aditaya-portfolio.vercel.app/contact
 - Hire Aditaya: https://aditaya-portfolio.vercel.app/hire-me
 - Sitemap: https://aditaya-portfolio.vercel.app/sitemap.xml
 - Robots: https://aditaya-portfolio.vercel.app/robots.txt
+
+## Research, Editorial & Writing
+- Editor-in-Chief, Journal of AI, Software & Web Technologies (JAISW). Editorial board: https://www.jrnls.org/jaisw/editorial-board
+- ORCID iD: 0009-0004-9922-6946 (https://orcid.org/0009-0004-9922-6946)
+- Google Scholar ID: rSF1vJkAAAAJ
+- Academic email: editor@jaisw.org
+- Research article: "Building a Browser-First E-mail Extraction Service: Lessons from Parsing, Authentication, and Launch Defects", A. Mishra, Journal of AI, Software & Web Technologies 1(1), 3-12, 2026.
+- Google Scholar: https://scholar.google.com/citations?hl=en&user=rSF1vJkAAAAJ
+- Author of the novel "The Thread Between Us: The Loomlight Trilogy, Book One" (Kindle Edition, contemporary fiction): https://www.amazon.in/dp/B0H4WSLB1D
 
 ## Skills
 React, Vite, TanStack Query, TanStack Router, TanStack Table, JavaScript, TypeScript, Node.js, Express.js, MongoDB, Supabase, MySQL, Python, FastAPI, Java, C, Tailwind CSS, REST APIs, JWT authentication, SEO, Website Testing, Google Scholar meta tags, sitemap, robots.txt, OpenGraph, Twitter Cards, schema.org JSON-LD, data analysis, machine learning, Vercel, Render, dashboard development, portfolio website development, and deployment debugging.

@@ -42,7 +42,7 @@ function Navbar({ theme, onThemeToggle }) {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden items-center gap-1 xl:flex">
           {navItems.map((item) => (
             <NavLink key={item.to} to={item.to} className={desktopLinkClass} onClick={() => trackEvent("Navigation", "Menu Click", item.label)}>
               {({ isActive }) => (
@@ -73,7 +73,7 @@ function Navbar({ theme, onThemeToggle }) {
             {theme === "dark" ? <FiSun /> : <FiMoon />}
           </button>
           <button
-            className="icon-btn lg:hidden"
+            className="icon-btn xl:hidden"
             type="button"
             onClick={() => {
               setOpen((value) => !value);
@@ -92,7 +92,7 @@ function Navbar({ theme, onThemeToggle }) {
         {open && (
           <motion.div
             id="mobile-navigation"
-            className="glass-panel mt-2 grid max-h-[calc(100dvh-110px)] gap-2 overflow-y-auto p-3 lg:hidden"
+            className="glass-panel mt-2 grid max-h-[calc(100dvh-110px)] gap-2 overflow-y-auto p-3 xl:hidden"
             initial={{ opacity: 0, y: -10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}

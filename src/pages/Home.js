@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
-import { FiArrowRight, FiCheckCircle, FiDownload, FiExternalLink, FiMail, FiShield, FiTrendingUp, FiZap } from "react-icons/fi";
+import { FiArrowRight, FiAward, FiBookOpen, FiCheckCircle, FiDownload, FiExternalLink, FiFileText, FiMail, FiShield, FiTrendingUp, FiZap } from "react-icons/fi";
 import SEO from "../components/SEO";
 import ProjectCard from "../components/ProjectCard";
 import ResumeModal from "../components/ResumeModal";
@@ -11,7 +11,7 @@ import AnimatedWords from "../components/AnimatedWords";
 import CountUp from "../components/CountUp";
 import TiltCard from "../components/TiltCard";
 import HeroPortraitCarousel from "../components/HeroPortraitCarousel";
-import { deliveryHighlights, portfolioProof, profile, skills, techMarquee } from "../data/portfolio";
+import { deliveryHighlights, portfolioProof, profile, scholarlyProfile, skills, techMarquee } from "../data/portfolio";
 import { projects } from "../data/projects";
 import useImagePreload from "../utils/useImagePreload";
 import { trackEvent } from "../lib/analytics";
@@ -273,6 +273,70 @@ function Home() {
                   </div>
                 </motion.div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="relative overflow-hidden" aria-labelledby="home-scholarly-heading">
+          <div className="page-section">
+            <Reveal className="section-heading">
+              <span className="eyebrow">Research, Editorial &amp; Writing</span>
+              <h2 id="home-scholarly-heading">More than code: Editor-in-Chief, researcher, and published author.</h2>
+              <p className="mt-4 max-w-3xl text-slate-600 dark:text-slate-300">{scholarlyProfile.intro}</p>
+            </Reveal>
+            <div className="grid gap-5 lg:grid-cols-3">
+              {[
+                {
+                  icon: FiAward,
+                  eyebrow: "Editor-in-Chief",
+                  title: scholarlyProfile.editorial.journal,
+                  text: "Leading an international, peer-reviewed, open access journal on AI, software engineering, and web technologies.",
+                  href: scholarlyProfile.editorial.url,
+                  cta: "Editorial board",
+                },
+                {
+                  icon: FiFileText,
+                  eyebrow: `Research Article · ${scholarlyProfile.publications[0].year}`,
+                  title: scholarlyProfile.publications[0].title,
+                  text: `${scholarlyProfile.publications[0].journal}, Vol. ${scholarlyProfile.publications[0].volume} (${scholarlyProfile.publications[0].issue}).`,
+                  href: scholarlyProfile.googleScholar,
+                  cta: "Google Scholar",
+                },
+                {
+                  icon: FiBookOpen,
+                  eyebrow: "Published Novel",
+                  title: `${scholarlyProfile.books[0].title}`,
+                  text: `${scholarlyProfile.books[0].subtitle}. "${scholarlyProfile.books[0].tagline}"`,
+                  href: scholarlyProfile.books[0].url,
+                  cta: "Amazon Kindle",
+                },
+              ].map((item, index) => {
+                const Icon = item.icon;
+                return (
+                  <motion.div className="glass-card flex h-full flex-col p-6" key={item.eyebrow} {...staggerCard(index)}>
+                    <div className="inline-grid h-12 w-12 place-items-center rounded-2xl bg-teal-500/10 text-xl text-teal-700 dark:text-teal-300">
+                      <Icon />
+                    </div>
+                    <span className="mt-5 text-xs font-black uppercase tracking-wide text-teal-700 dark:text-teal-300">{item.eyebrow}</span>
+                    <h3 className="mt-2 text-xl font-black leading-snug text-slate-950 dark:text-white">{item.title}</h3>
+                    <p className="mt-3 flex-1 text-sm leading-7 text-slate-600 dark:text-slate-300">{item.text}</p>
+                    <a
+                      className="mt-5 inline-flex items-center gap-2 text-sm font-black text-teal-700 hover:underline dark:text-teal-300"
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener"
+                      onClick={() => trackEvent("Scholarly", "Home Card Click", item.cta)}
+                    >
+                      {item.cta} <FiExternalLink />
+                    </a>
+                  </motion.div>
+                );
+              })}
+            </div>
+            <div className="mt-6">
+              <Link className="btn-secondary" to="/publications" onClick={() => trackEvent("Navigation", "Menu Click", "Home Publications")}>
+                View publications &amp; books <FiArrowRight />
+              </Link>
             </div>
           </div>
         </section>

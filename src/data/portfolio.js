@@ -135,8 +135,60 @@ export const navItems = [
   { label: "Projects", to: "/projects" },
   { label: "Experience", to: "/experience" },
   { label: "Education", to: "/education" },
+  { label: "Publications", to: "/publications" },
   { label: "Contact", to: "/contact" },
 ];
+
+// Academic and writing work shown on /publications and the home page teaser.
+// Keep in sync with the /publications entry in scripts/prerender-routes.mjs.
+export const scholarlyProfile = {
+  googleScholar: "https://scholar.google.com/citations?hl=en&user=rSF1vJkAAAAJ",
+  googleScholarId: "rSF1vJkAAAAJ",
+  orcid: "0009-0004-9922-6946",
+  orcidUrl: "https://orcid.org/0009-0004-9922-6946",
+  academicEmail: "editor@jaisw.org",
+  intro:
+    "Beyond shipping software, I lead an international peer-reviewed journal as Editor-in-Chief, publish research on web engineering, and write long-form fiction.",
+  editorial: {
+    role: "Editor-in-Chief",
+    journal: "Journal of AI, Software & Web Technologies",
+    journalShort: "JAISW",
+    url: "https://www.jrnls.org/jaisw/editorial-board",
+    summary:
+      "Leading the Journal of AI, Software & Web Technologies, an international, peer-reviewed, open access journal on artificial intelligence, software engineering, and web technologies, covering the design, engineering, delivery, operation, security, and responsible use of intelligent systems, software platforms, and web-based products. All submissions are reviewed under a double-anonymized policy.",
+    focus: ["Editorial Leadership", "Double-anonymized Peer Review", "Open Access", "AI, Software & Web Research"],
+  },
+  publications: [
+    {
+      title:
+        "Building a Browser-First E-mail Extraction Service: Lessons from Parsing, Authentication, and Launch Defects",
+      authors: "A. Mishra",
+      journal: "Journal of AI, Software & Web Technologies",
+      volume: "1",
+      issue: "1",
+      pages: "3-12",
+      year: 2026,
+      url: "https://scholar.google.com/citations?hl=en&user=rSF1vJkAAAAJ",
+      summary:
+        "A practical engineering study of building a browser-first e-mail extraction service: how parsing edge cases, authentication flows, and launch-day defects were found, fixed, and turned into repeatable lessons for web teams.",
+      topics: ["Web Engineering", "Parsing", "Authentication", "Software Quality"],
+    },
+  ],
+  books: [
+    {
+      title: "The Thread Between Us",
+      subtitle: "The Loomlight Trilogy, Book One",
+      series: "The Loomlight Trilogy",
+      position: 1,
+      format: "Kindle Edition",
+      genre: "Contemporary Fiction",
+      url: "https://www.amazon.in/dp/B0H4WSLB1D",
+      tagline: "Some threads tie you together before you know you're holding them.",
+      summary:
+        "Liora Vale wants to build a textile house where every label carries the name of the woman who wove it. Ronan Kestrel wants to build something his shipping-magnate father can never buy. Forced into a year-long partnership, they fight about fonts, fabric, freight, and fathers, until a red thread, a secret rooftop, and one almost-failed launch night change everything.",
+    },
+  ],
+};
 
 export const skills = [
   {
@@ -312,4 +364,14 @@ export const seoKeywords = [
   "REST APIs",
   "Data Analysis",
   "Machine Learning",
+  "Aditaya Kumar Mishra Editor-in-Chief",
+  "JAISW Editor-in-Chief",
+  "Aditaya Kumar Mishra ORCID",
+  "Aditaya Kumar Mishra researcher",
+  "Aditaya Kumar Mishra author",
+  "Aditaya Kumar Mishra Google Scholar",
+  "Journal of AI, Software and Web Technologies",
+  "JAISW editorial board",
+  "The Thread Between Us",
+  "The Loomlight Trilogy",
 ];
