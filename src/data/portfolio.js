@@ -74,7 +74,7 @@ export const sameAsProfiles = [
 export const professionalProfile = {
   availability: "Open to Full-Time, Internship, Freelance & Contract Opportunities",
   workMode: "Remote, Hybrid, On-Site",
-  currentRole: "Website Testing & SEO Executive",
+  currentRole: "Web Developer",
   company: "Manuscript Technomedia LLP",
   duration: "April 2026 - Present",
   specialization: [
@@ -93,7 +93,7 @@ export const professionalProfile = {
   timeline: [
     {
       period: "April 2026 - Present",
-      title: "Website Testing & SEO Executive",
+      title: "Web Developer",
       company: "Manuscript Technomedia LLP",
       detail:
         "Improving journal platforms, metadata quality, crawl visibility, UI stability, and release readiness across web properties and tools.",
