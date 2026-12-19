@@ -127,7 +127,7 @@ function ProjectDetails() {
       <SEO
         title={`${project.title} by Aditaya`}
         path={`/projects/${project.slug}`}
-        description={`${project.title} case study by Aditaya Kumar Mishra. ${project.description}`}
+        description={`${project.title} case study by Aditaya Kumar Mishra, Web Developer and Full Stack Developer. ${project.description}`}
         keywords={[
           `${project.title} Aditaya`,
           `${project.title} Aditaya Kumar Mishra`,

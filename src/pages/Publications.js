@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { FiArrowRight, FiAward, FiBookOpen, FiExternalLink, FiFileText, FiFeather, FiHash, FiMail } from "react-icons/fi";
+import { FiArrowRight, FiAward, FiBookOpen, FiExternalLink, FiFileText, FiFeather, FiGlobe, FiHash, FiMail } from "react-icons/fi";
+import { FaAmazon } from "react-icons/fa";
 import SEO from "../components/SEO";
 import Reveal, { EASE_OUT } from "../components/Reveal";
-import { profile, scholarlyProfile, siteUrl } from "../data/portfolio";
+import { profile, sameAsProfiles, scholarlyProfile, siteUrl } from "../data/portfolio";
 import { trackEvent } from "../lib/analytics";
 
 const { editorial, publications, books, googleScholar, googleScholarId, orcid, orcidUrl, academicEmail } = scholarlyProfile;
@@ -13,6 +14,8 @@ const academicDetails = [
   { icon: FiHash, label: "ORCID iD", value: orcid, href: orcidUrl },
   { icon: FiBookOpen, label: "Google Scholar ID", value: googleScholarId, href: googleScholar },
   { icon: FiMail, label: "Academic Email", value: academicEmail, href: `mailto:${academicEmail}` },
+  { icon: FaAmazon, label: "Amazon Author Page", value: "amazon.com/author/aditayakumarmishra", href: profile.amazonAuthor, me: true },
+  { icon: FiGlobe, label: "Publynk", value: "publynk.com/aditayakumarmishra", href: profile.publynk, me: true },
 ];
 
 const staggerCard = (index) => ({
@@ -35,7 +38,8 @@ const publicationsJsonLd = [
     "@type": "Person",
     "@id": `${siteUrl}/#person`,
     name: profile.name,
-    sameAs: [orcidUrl, googleScholar, books[0].url],
+    sameAs: sameAsProfiles,
+    jobTitle: profile.jobTitles,
     identifier: [
       { "@type": "PropertyValue", propertyID: "ORCID", value: orcid, url: orcidUrl },
       { "@type": "PropertyValue", propertyID: "Google Scholar", value: googleScholarId, url: googleScholar },
@@ -103,7 +107,7 @@ function Publications() {
       <SEO
         title="Publications, Editorial Board & Books"
         path="/publications"
-        description="Aditaya Kumar Mishra (ORCID 0009-0004-9922-6946) is Editor-in-Chief of the Journal of AI, Software & Web Technologies (JAISW), a published researcher on Google Scholar, and author of the novel The Thread Between Us."
+        description="Aditaya Kumar Mishra (ORCID 0009-0004-9922-6946), Web Developer and Full Stack Developer, is Editor-in-Chief of the Journal of AI, Software & Web Technologies (JAISW), a published researcher on Google Scholar, and Amazon author of the novel The Thread Between Us."
         keywords={[
           "Aditaya publications",
           "Aditaya Kumar Mishra publications",
@@ -117,6 +121,11 @@ function Publications() {
           "Aditaya Kumar Mishra author",
           "The Thread Between Us Aditaya Kumar Mishra",
           "Browser-First E-mail Extraction Service",
+          "Aditaya Kumar Mishra Amazon author",
+          "Aditaya Kumar Mishra author page",
+          "Aditaya Kumar Mishra Publynk",
+          "Aditaya Mishra Google Scholar",
+          "Aditaya Mishra ORCID",
         ]}
         jsonLd={publicationsJsonLd}
       />
@@ -167,7 +176,7 @@ function Publications() {
                         <a
                           className="text-slate-950 hover:text-teal-700 hover:underline dark:text-white dark:hover:text-teal-300"
                           href={item.href}
-                          {...(external ? { target: "_blank", rel: "noopener" } : {})}
+                          {...(external ? { target: "_blank", rel: item.me || item.label === "ORCID iD" || item.label === "Google Scholar ID" ? "me noopener" : "noopener" } : {})}
                           onClick={() => trackEvent("Scholarly", "Academic Detail Click", item.label)}
                         >
                           {item.value}
@@ -304,6 +313,15 @@ function Publications() {
                     onClick={() => trackEvent("Scholarly", "Book Click", book.title)}
                   >
                     Read on Amazon Kindle <FiExternalLink />
+                  </a>
+                  <a
+                    className="btn-secondary"
+                    href={profile.amazonAuthor}
+                    target="_blank"
+                    rel="me noopener"
+                    onClick={() => trackEvent("Scholarly", "Amazon Author Click", book.title)}
+                  >
+                    Amazon Author Page <FiExternalLink />
                   </a>
                 </div>
               </div>

@@ -4,7 +4,7 @@ const { sendJson } = require("./_lib/response");
 
 // Served when nothing has been uploaded for a slot.
 const DEFAULT_MEDIA = {
-  profile: "/Aditaya.png",
+  profile: "/aditaya-kumar-mishra.jpg",
   anime: "/hero-desk-anime.webp",
 };
 

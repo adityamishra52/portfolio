@@ -67,9 +67,9 @@ function Home() {
     <>
       <SEO
         title="Aditaya Kumar Mishra Portfolio"
-        fullTitle="Aditaya Kumar Mishra Portfolio | Aditaya Full Stack MERN Developer"
+        fullTitle="Aditaya Kumar Mishra Portfolio | Web Developer & Full Stack MERN Developer"
         path="/"
-        description="Aditaya Kumar Mishra portfolio, also searchable as Aditaya, Aditya, Aditaya Mishra, and adityamishra52. Full Stack MERN Developer building React, Vite, Node.js, MongoDB, AI web apps, SEO-ready websites, and modern web products."
+        description="Aditaya Kumar Mishra portfolio, also searchable as Aditaya, Aditya, Aditaya Mishra, Aditaya Kumar, and adityamishra52. Web Developer and Full Stack MERN Developer building React, Vite, Node.js, MongoDB, AI web apps, SEO-ready websites, and modern web products."
         keywords={[
           "Aditaya",
           "Aditya",
@@ -77,6 +77,11 @@ function Home() {
           "Aditaya Kumar Mishra portfolio",
           "Aditaya full stack developer",
           "adityamishra52 portfolio",
+          "Aditaya web developer",
+          "Aditaya Kumar Mishra web developer",
+          "Aditaya Kumar Mishra full stack developer",
+          "Aditaya Mishra",
+          "Aditaya Kumar",
         ]}
       />
 

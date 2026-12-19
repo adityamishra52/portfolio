@@ -28,7 +28,7 @@ function Experience() {
       <SEO
         title="Aditaya Experience"
         path="/experience"
-        description="Work experience of Aditaya Kumar Mishra including Manuscript Technomedia LLP, website testing, SEO, React, Vite, Node.js, MongoDB, Vercel, and Render."
+        description="Work experience of Aditaya Kumar Mishra, Web Developer and Full Stack Developer, including Manuscript Technomedia LLP, website testing, SEO, React, Vite, Node.js, MongoDB, Vercel, and Render."
         keywords={["Aditaya experience", "Aditaya work experience", "Aditaya Kumar Mishra experience", "Aditaya SEO executive", "Aditaya web developer experience"]}
       />
       <section className="page-section">

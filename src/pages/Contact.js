@@ -5,6 +5,7 @@ import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { FiArrowRight, FiCheckCircle, FiCopy, FiHelpCircle, FiMail, FiMessageSquare, FiPhone, FiSend, FiUsers } from "react-icons/fi";
 import SEO from "../components/SEO";
 import { profile } from "../data/portfolio";
+import { SocialProfileCards } from "../components/SocialProfiles";
 import { saveContactMessage } from "../utils/storage";
 import { trackEvent } from "../lib/analytics";
 
@@ -20,7 +21,7 @@ const contactCards = [
   { icon: FiMail, label: "Email", value: profile.email, href: `mailto:${profile.email}`, cta: "Send Email", accent: "bg-teal-500/10 text-teal-700 dark:text-teal-300" },
   { icon: FiPhone, label: "Phone", value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}`, cta: "Call Now", accent: "bg-cyan-500/10 text-cyan-700 dark:text-cyan-300" },
   { icon: FaGithub, label: "GitHub", value: "github.com/adityamishra52", href: profile.github, cta: "Open Profile", accent: "bg-slate-950/10 text-slate-700 dark:bg-white/10 dark:text-white" },
-  { icon: FaLinkedin, label: "LinkedIn", value: "linkedin.com/in/aditaya-kumar-mishra", href: profile.linkedin, cta: "View Profile", accent: "bg-sky-500/10 text-sky-700 dark:text-sky-300" },
+  { icon: FaLinkedin, label: "LinkedIn", value: "linkedin.com/in/aditayaKumarMishra", href: profile.linkedin, cta: "View Profile", accent: "bg-sky-500/10 text-sky-700 dark:text-sky-300" },
   {
     icon: FaWhatsapp,
     label: "WhatsApp",
@@ -187,8 +188,8 @@ function Contact() {
       <SEO
         title="Contact Aditaya"
         path="/contact"
-        description="Contact Aditaya Kumar Mishra, also known as Aditaya Mishra and adityamishra52, for messages, collaboration ideas, portfolio questions, web development, SEO, and project discussions."
-        keywords={["Contact Aditaya", "Aditaya contact", "Aditaya Kumar Mishra contact", "Aditaya email", "adityamishra52 contact"]}
+        description="Contact Aditaya Kumar Mishra (Aditaya Mishra, adityamishra52), Web Developer and Full Stack Developer, for messages, collaboration ideas, portfolio questions, web development, SEO, and project discussions. LinkedIn, GitHub, Google Scholar, ORCID, Amazon Author and Publynk profiles."
+        keywords={["Contact Aditaya", "Aditaya contact", "Aditaya Kumar Mishra contact", "Aditaya email", "adityamishra52 contact", "Aditaya Kumar Mishra LinkedIn", "Aditaya Kumar Mishra profiles", "Contact web developer", "Contact full stack developer"]}
       />
       <section className="page-section">
         <div className="grid gap-8 2xl:grid-cols-[0.96fr_1.04fr]">
@@ -213,7 +214,7 @@ function Contact() {
                     }`}
                     href={item.href}
                     key={item.label}
-                    rel={external ? "noreferrer" : undefined}
+                    rel={external ? (["GitHub", "LinkedIn"].includes(item.label) ? "me noreferrer" : "noreferrer") : undefined}
                     target={external ? "_blank" : undefined}
                     aria-label={`${item.label}: ${item.value}`}
                     onClick={() => {
@@ -259,6 +260,17 @@ function Contact() {
                 ))}
               </div>
             </div>
+
+            <section className="glass-panel p-6" aria-labelledby="contact-profiles-heading">
+              <span className="text-xs font-black uppercase tracking-wide text-slate-500 dark:text-slate-400">Official Profiles</span>
+              <h2 id="contact-profiles-heading" className="mt-2 text-2xl font-black text-slate-950 dark:text-white">
+                Aditaya Kumar Mishra on other sites
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                Web Developer and Full Stack Developer, researcher and author: these are my only official accounts.
+              </p>
+              <SocialProfileCards source="Contact" className="mt-5" />
+            </section>
 
             <div className="grid gap-4 md:grid-cols-3">
               {reasonCards.map((item) => {

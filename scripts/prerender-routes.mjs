@@ -23,6 +23,63 @@ const scholarId = "rSF1vJkAAAAJ";
 const orcidId = "0009-0004-9922-6946";
 const orcidUrl = `https://orcid.org/${orcidId}`;
 const academicEmail = "editor@jaisw.org";
+// Official profiles of Aditaya Kumar Mishra (keep in sync with socialProfiles in src/data/portfolio.js).
+const linkedinUrl = "https://www.linkedin.com/in/aditayaKumarMishra";
+const githubUrl = "https://github.com/adityamishra52";
+const scholarProfileUrl = "https://scholar.google.com/citations?user=rSF1vJkAAAAJ";
+const amazonAuthorUrl = "https://www.amazon.com/author/aditayakumarmishra";
+const publynkUrl = "https://www.publynk.com/aditayakumarmishra";
+const profileLinks = [
+  { label: "LinkedIn", text: "Aditaya Kumar Mishra", url: linkedinUrl },
+  { label: "GitHub", text: "adityamishra52", url: githubUrl },
+  { label: "Google Scholar", text: "Aditaya Kumar Mishra", url: scholarProfileUrl },
+  { label: "ORCID iD", text: "0009-0004-9922-6946", url: "https://orcid.org/0009-0004-9922-6946" },
+  { label: "Amazon Author Page", text: "Aditaya Kumar Mishra", url: amazonAuthorUrl },
+  { label: "Publynk", text: "Aditaya Kumar Mishra", url: publynkUrl },
+];
+const sameAsProfiles = [
+  linkedinUrl,
+  "https://www.linkedin.com/in/aditaya-kumar-mishra",
+  githubUrl,
+  scholarProfileUrl,
+  "https://scholar.google.com/citations?hl=en&user=rSF1vJkAAAAJ",
+  "https://orcid.org/0009-0004-9922-6946",
+  amazonAuthorUrl,
+  publynkUrl,
+  "https://www.amazon.in/dp/B0H4WSLB1D",
+  `${siteUrl}/`,
+];
+const personAliases = [
+  "Aditaya", "Aditya", "Aditaya Mishra", "Aditya Mishra", "Aditaya Kumar", "Aditya Kumar", "Aditaya Kumar Mishra",
+  "Aditya Kumar Mishra", "adityamishra52", "Aditaya K. Mishra", "Aditaya K Mishra", "Aditaya Kr Mishra", "Aditaya Kr. Mishra",
+  "A. K. Mishra", "A. Mishra", "Aaditya Mishra", "Aditaya Mishra Web Developer", "Aditaya Mishra Full Stack Developer",
+  "aditayakumarmishra", "AditayaKumarMishra",
+];
+const jobTitles = ["Full Stack Developer", "Web Developer", "Full Stack Web Developer", "MERN Stack Developer"];
+// The person this site is about, as the main entity of the home and about pages (ProfilePage).
+const personEntity = {
+  "@type": "Person",
+  "@id": `${siteUrl}/#person`,
+  name: authorName,
+  givenName: "Aditaya",
+  additionalName: "Kumar",
+  familyName: "Mishra",
+  alternateName: personAliases,
+  jobTitle: jobTitles,
+  description: `${authorName} is a Web Developer and Full Stack Developer (MERN) in Bangalore, India, Editor-in-Chief of the Journal of AI, Software & Web Technologies, and an Amazon author.`,
+  url: `${siteUrl}/`,
+  image: {
+    "@type": "ImageObject",
+    "@id": `${siteUrl}/#photo`,
+    url: `${siteUrl}/aditaya-kumar-mishra.jpg`,
+    contentUrl: `${siteUrl}/aditaya-kumar-mishra.jpg`,
+    width: 512,
+    height: 512,
+    caption: "Aditaya Kumar Mishra, Web Developer and Full Stack Developer",
+  },
+  sameAs: sameAsProfiles,
+};
+
 const paperTitle =
   "Building a Browser-First E-mail Extraction Service: Lessons from Parsing, Authentication, and Launch Defects";
 
@@ -68,6 +125,27 @@ const baseKeywords = [
   "Polystore Architecture",
   "Vite Developer",
   "Tailwind CSS Developer",
+  "Web Developer",
+  "Full Stack Web Developer",
+  "Aditaya Kumar",
+  "Aditaya K Mishra",
+  "Aditaya Kr Mishra",
+  "aditayakumarmishra",
+  "Aditaya Kumar Mishra Web Developer",
+  "Aditaya Kumar Mishra Full Stack Developer",
+  "Aditaya Mishra Web Developer",
+  "Aditaya Mishra Full Stack Developer",
+  "Aditaya Kumar Web Developer",
+  "Aditaya Kumar Full Stack Developer",
+  "Web Developer Bangalore",
+  "Full Stack Developer Bangalore",
+  "Full Stack Developer India",
+  "Aditaya Kumar Mishra LinkedIn",
+  "Aditaya Kumar Mishra GitHub",
+  "Aditaya Kumar Mishra Google Scholar",
+  "Aditaya Kumar Mishra ORCID",
+  "Aditaya Kumar Mishra Amazon author",
+  "Aditaya Kumar Mishra Publynk",
 ];
 
 const alternateNames = [
@@ -76,6 +154,8 @@ const alternateNames = [
   "Aditya Portfolio",
   "Aditaya Mishra Portfolio",
   "adityamishra52 portfolio",
+  "Aditaya Kumar Mishra Web Developer Portfolio",
+  "Aditaya Kumar Mishra Full Stack Developer Portfolio",
 ];
 
 const projectMeta = [
@@ -154,7 +234,7 @@ const projectMeta = [
 const projectRoutes = projectMeta.map((project) => ({
   path: `/projects/${project.slug}`,
   title: `${project.title} by Aditaya`,
-  description: `${project.title} case study by Aditaya Kumar Mishra. ${project.description}`,
+  description: `${project.title} case study by Aditaya Kumar Mishra, Web Developer and Full Stack Developer. ${project.description}`,
   keywords: [
     `${project.title} Aditaya`,
     `${project.title} Aditaya Kumar Mishra`,
@@ -174,25 +254,30 @@ const routes = [
   {
     path: "/",
     title: "Aditaya Kumar Mishra Portfolio",
-    fullTitle: "Aditaya Kumar Mishra Portfolio | Aditaya Full Stack MERN Developer",
+    fullTitle: "Aditaya Kumar Mishra Portfolio | Web Developer & Full Stack MERN Developer",
     description:
-      "Aditaya Kumar Mishra portfolio, also searchable as Aditaya, Aditya, Aditaya Mishra, and adityamishra52. Full Stack MERN Developer building React, Vite, Node.js, MongoDB, AI web apps, SEO-ready websites, and modern web products.",
-    keywords: ["Aditaya", "Aditya", "Aditaya portfolio", "Aditaya Kumar Mishra portfolio", "Aditaya full stack developer", "adityamishra52 portfolio"],
-    schemaType: "WebPage",
+      "Aditaya Kumar Mishra portfolio, also searchable as Aditaya, Aditya, Aditaya Mishra, Aditaya Kumar, and adityamishra52. Web Developer and Full Stack MERN Developer building React, Vite, Node.js, MongoDB, AI web apps, SEO-ready websites, and modern web products.",
+    keywords: ["Aditaya", "Aditya", "Aditaya portfolio", "Aditaya Kumar Mishra portfolio", "Aditaya full stack developer", "adityamishra52 portfolio", "Aditaya web developer", "Aditaya Kumar Mishra web developer", "Aditaya Kumar Mishra full stack developer", "Aditaya Mishra", "Aditaya Kumar"],
+    schemaType: ["WebPage", "ProfilePage"],
+    mainEntity: personEntity,
   },
   {
     path: "/about",
     title: "About Aditaya Kumar Mishra",
     description:
-      "About Aditaya Kumar Mishra, also known as Aditaya and Aditya Mishra. Full Stack Developer focused on React, TanStack Query, Node.js, Python, FastAPI, MongoDB, Supabase, AI web apps, SEO, testing, and modern product delivery.",
-    keywords: ["About Aditaya", "Aditaya Mishra about", "Aditya Mishra about", "Aditaya Kumar Mishra bio", "Aditaya developer profile"],
-    schemaType: "AboutPage",
+      "About Aditaya Kumar Mishra, also known as Aditaya, Aditaya Mishra, Aditaya Kumar and Aditya Mishra. Web Developer and Full Stack Developer focused on React, TanStack Query, Node.js, Python, FastAPI, MongoDB, Supabase, AI web apps, SEO, testing, and modern product delivery.",
+    keywords: ["About Aditaya", "Aditaya Mishra about", "Aditya Mishra about", "Aditaya Kumar Mishra bio", "Aditaya developer profile", "Who is Aditaya Kumar Mishra", "Aditaya Kumar Mishra web developer", "Aditaya Kumar Mishra full stack developer", "Aditaya Kumar Mishra profiles"],
+    schemaType: ["AboutPage", "ProfilePage"],
+    mainEntity: personEntity,
+    noscriptBody: `
+        <h2>Who is Aditaya Kumar Mishra?</h2>
+        <p>Aditaya Kumar Mishra (also written Aditaya Mishra, Aditaya Kumar, Aditaya K. Mishra, A. K. Mishra; GitHub: adityamishra52) is a Web Developer and Full Stack Developer (MERN: MongoDB, Express.js, React, Node.js) from Bangalore, Karnataka, India. Website Testing &amp; SEO Executive at Manuscript Technomedia LLP, B.Tech in Computer Science &amp; Engineering from Jharkhand University of Technology, Editor-in-Chief of the Journal of AI, Software &amp; Web Technologies (JAISW), and author of the novel The Thread Between Us.</p>`,
   },
   {
     path: "/skills",
     title: "Aditaya Skills",
     description:
-      "Skills of Aditaya Kumar Mishra across React, Vite, TanStack Query, Tailwind CSS, Node.js, Express, Python, FastAPI, MongoDB, Supabase, Docker, AWS SES, polystore architecture, SEO, deployment, AI web app development, testing, and MERN projects.",
+      "Skills of Aditaya Kumar Mishra, Web Developer and Full Stack Developer, across React, Vite, TanStack Query, Tailwind CSS, Node.js, Express, Python, FastAPI, MongoDB, Supabase, Docker, AWS SES, polystore architecture, SEO, deployment, AI web app development, testing, and MERN projects.",
     keywords: ["Aditaya skills", "Aditaya developer skills", "Aditaya React skills", "Aditaya MERN skills", "Aditaya SEO skills"],
     schemaType: "WebPage",
   },
@@ -200,7 +285,7 @@ const routes = [
     path: "/projects",
     title: "Aditaya Projects",
     description:
-      "Featured projects by Aditaya Kumar Mishra including BoostPilot AI, ShopEase, OptiResume, Portfolio Builder, Care Contribution, CharityVibe, and Stock Market Prediction ML.",
+      "Featured projects by Aditaya Kumar Mishra, Web Developer and Full Stack Developer, including BoostPilot AI, ShopEase, OptiResume, Portfolio Builder, Care Contribution, CharityVibe, and Stock Market Prediction ML.",
     keywords: ["Aditaya projects", "Aditaya portfolio projects", "Aditaya Kumar Mishra projects", "Aditaya MERN projects", "Aditaya AI projects"],
     schemaType: "WebPage",
   },
@@ -209,7 +294,7 @@ const routes = [
     path: "/gallery",
     title: "Aditaya Project Gallery",
     description:
-      "Aditaya Kumar Mishra project gallery with screenshots and previews from full stack MERN, AI, portfolio builder, donation, dashboard, and machine learning projects.",
+      "Aditaya Kumar Mishra (Web Developer and Full Stack Developer) project gallery with screenshots and previews from full stack MERN, AI, portfolio builder, donation, dashboard, and machine learning projects.",
     keywords: ["Aditaya gallery", "Aditaya project screenshots", "Aditaya portfolio gallery", "Aditaya Kumar Mishra gallery", "adityamishra52 gallery"],
     schemaType: "WebPage",
   },
@@ -217,7 +302,7 @@ const routes = [
     path: "/experience",
     title: "Aditaya Experience",
     description:
-      "Work experience of Aditaya Kumar Mishra including Manuscript Technomedia LLP, website testing, SEO, React, Vite, Node.js, MongoDB, Vercel, and Render.",
+      "Work experience of Aditaya Kumar Mishra, Web Developer and Full Stack Developer, including Manuscript Technomedia LLP, website testing, SEO, React, Vite, Node.js, MongoDB, Vercel, and Render.",
     keywords: ["Aditaya experience", "Aditaya work experience", "Aditaya Kumar Mishra experience", "Aditaya SEO executive", "Aditaya web developer experience"],
     schemaType: "WebPage",
   },
@@ -225,7 +310,7 @@ const routes = [
     path: "/education",
     title: "Aditaya Education",
     description:
-      "Education details for Aditaya Kumar Mishra, Computer Science and Engineering graduate with hands-on MERN, AI, SEO, and web development project experience.",
+      "Education details for Aditaya Kumar Mishra, Web Developer and Full Stack Developer: Computer Science and Engineering graduate with hands-on MERN, AI, SEO, and web development project experience.",
     keywords: ["Aditaya education", "Aditaya Kumar Mishra education", "Aditaya computer science", "Aditaya CSE", "Aditaya academic profile"],
     schemaType: "WebPage",
   },
@@ -233,7 +318,7 @@ const routes = [
     path: "/publications",
     title: "Publications, Editorial Board & Books",
     description:
-      "Aditaya Kumar Mishra (ORCID 0009-0004-9922-6946) is Editor-in-Chief of the Journal of AI, Software & Web Technologies (JAISW), a published researcher on Google Scholar, and author of the novel The Thread Between Us.",
+      "Aditaya Kumar Mishra (ORCID 0009-0004-9922-6946), Web Developer and Full Stack Developer, is Editor-in-Chief of the Journal of AI, Software & Web Technologies (JAISW), a published researcher on Google Scholar, and Amazon author of the novel The Thread Between Us.",
     keywords: [
       "Aditaya publications",
       "Aditaya Kumar Mishra publications",
@@ -247,6 +332,11 @@ const routes = [
       "Aditaya Kumar Mishra author",
       "The Thread Between Us Aditaya Kumar Mishra",
       "Browser-First E-mail Extraction Service",
+      "Aditaya Kumar Mishra Amazon author",
+      "Aditaya Kumar Mishra author page",
+      "Aditaya Kumar Mishra Publynk",
+      "Aditaya Mishra Google Scholar",
+      "Aditaya Mishra ORCID",
     ],
     schemaType: "CollectionPage",
     extraSchema: [
@@ -254,7 +344,8 @@ const routes = [
         "@type": "Person",
         "@id": `${siteUrl}/#person`,
         name: authorName,
-        sameAs: [orcidUrl, scholarUrl, bookUrl],
+        sameAs: sameAsProfiles,
+        jobTitle: jobTitles,
         identifier: [
           { "@type": "PropertyValue", propertyID: "ORCID", value: orcidId, url: orcidUrl },
           { "@type": "PropertyValue", propertyID: "Google Scholar", value: scholarId, url: scholarUrl },
@@ -316,6 +407,8 @@ const routes = [
           <li>ORCID iD: <a href="${orcidUrl}">${orcidId}</a></li>
           <li>Google Scholar ID: <a href="${scholarUrl.replace(/&/g, "&amp;")}">${scholarId}</a></li>
           <li>Academic email: <a href="mailto:${academicEmail}">${academicEmail}</a></li>
+          <li>Amazon Author Page: <a rel="me" href="${amazonAuthorUrl}">amazon.com/author/aditayakumarmishra</a></li>
+          <li>Publynk: <a rel="me" href="${publynkUrl}">publynk.com/aditayakumarmishra</a></li>
         </ul>
         <h2>Editor-in-Chief, Journal of AI, Software &amp; Web Technologies (JAISW)</h2>
         <p>Aditaya Kumar Mishra is Editor-in-Chief of the Journal of AI, Software &amp; Web Technologies, an international, peer-reviewed, open access journal on artificial intelligence, software engineering, and web technologies. <a href="${editorialUrl}">View the JAISW editorial board</a>.</p>
@@ -329,15 +422,15 @@ const routes = [
     path: "/contact",
     title: "Contact Aditaya",
     description:
-      "Contact Aditaya Kumar Mishra, also known as Aditaya Mishra and adityamishra52, for messages, collaboration ideas, portfolio questions, web development, SEO, and project discussions.",
-    keywords: ["Contact Aditaya", "Aditaya contact", "Aditaya Kumar Mishra contact", "Aditaya email", "adityamishra52 contact"],
+      "Contact Aditaya Kumar Mishra (Aditaya Mishra, adityamishra52), Web Developer and Full Stack Developer, for messages, collaboration ideas, portfolio questions, web development, SEO, and project discussions. LinkedIn, GitHub, Google Scholar, ORCID, Amazon Author and Publynk profiles.",
+    keywords: ["Contact Aditaya", "Aditaya contact", "Aditaya Kumar Mishra contact", "Aditaya email", "adityamishra52 contact", "Aditaya Kumar Mishra LinkedIn", "Aditaya Kumar Mishra profiles", "Contact web developer", "Contact full stack developer"],
     schemaType: "ContactPage",
   },
   {
     path: "/hire-me",
     title: "Hire Aditaya",
     description:
-      "Hire Aditaya Kumar Mishra, Full Stack MERN Developer, to build fast, modern, SEO-ready web apps, dashboards, portfolio websites, AI tools, and premium business websites.",
+      "Hire Aditaya Kumar Mishra, Web Developer and Full Stack MERN Developer, to build fast, modern, SEO-ready web apps, dashboards, portfolio websites, AI tools, and premium business websites.",
     keywords: ["Hire Aditaya", "Hire Aditaya Kumar Mishra", "Aditaya freelance developer", "Aditaya MERN developer hire", "Aditaya web developer hire"],
     schemaType: "WebPage",
   },
@@ -398,6 +491,9 @@ function renderRouteHtml(baseHtml, route) {
   const keywordText = [...new Set([...baseKeywords, ...(route.keywords || [])])].join(", ");
   const imageUrl = absoluteUrl(route.image || "/og-image.png");
   const imageAlt = route.imageAlt || `${authorName} full stack developer portfolio preview`;
+  const profileList = profileLinks
+    .map((item) => `<li>${escapeHtml(item.label)}: <a rel="me" href="${escapeAttr(item.url)}">${escapeHtml(item.text)}</a></li>`)
+    .join("\n          ");
 
   let html = baseHtml;
 
@@ -452,6 +548,7 @@ function renderRouteHtml(baseHtml, route) {
         breadcrumb: { "@id": `${url}#breadcrumb` },
         keywords: keywordText,
         inLanguage: "en-IN",
+        ...(route.mainEntity ? { mainEntity: route.mainEntity } : {}),
       },
       buildBreadcrumb(route.path, url),
       ...(route.extraSchema || []),
@@ -467,6 +564,11 @@ function renderRouteHtml(baseHtml, route) {
       <main>
         <h1>${escapeHtml(fullTitle)}</h1>
         <p>${escapeHtml(route.description)}</p>${route.noscriptBody || ""}
+        <p><img src="/aditaya-kumar-mishra.jpg" alt="Aditaya Kumar Mishra, Web Developer and Full Stack Developer" width="512" height="512" /></p>
+        <h2>Official profiles of Aditaya Kumar Mishra, Web Developer and Full Stack Developer</h2>
+        <ul>
+          ${profileList}
+        </ul>
         <p><a href="/">Back to the Aditaya Kumar Mishra portfolio home page</a></p>
       </main>
     </noscript>`

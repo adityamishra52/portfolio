@@ -1,9 +1,9 @@
 import { useEffect, useMemo } from "react";
 import { useLocation } from "react-router-dom";
-import { profile, seoKeywords, siteUrl } from "../data/portfolio";
+import { profile, sameAsProfiles, seoKeywords, siteUrl } from "../data/portfolio";
 
 const defaultDescription =
-  "Aditaya Kumar Mishra portfolio, also searchable as Aditaya, Aditya, Aditaya Mishra, and adityamishra52. Full Stack MERN Developer building React, Vite, Node.js, MongoDB, AI web apps, SEO-ready websites, dashboards, and testing-focused products.";
+  "Aditaya Kumar Mishra portfolio, also searchable as Aditaya, Aditya, Aditaya Mishra, Aditaya Kumar, and adityamishra52. Web Developer and Full Stack MERN Developer building React, Vite, Node.js, MongoDB, AI web apps, SEO-ready websites, dashboards, and testing-focused products.";
 
 const aliasText = profile.aliases.join(", ");
 
@@ -72,9 +72,35 @@ const buildBreadcrumb = (path) => {
 };
 
 const schemaTypeForPath = (path) => {
-  if (path === "/about") return "AboutPage";
+  if (path === "/") return ["WebPage", "ProfilePage"];
+  if (path === "/about") return ["AboutPage", "ProfilePage"];
   if (path === "/contact") return "ContactPage";
   return "WebPage";
+};
+
+// The person this site is about, for ProfilePage pages (home and about). Same @id as the
+// Person in index.html, so search engines merge them into one entity.
+const personEntity = {
+  "@type": "Person",
+  "@id": `${siteUrl}/#person`,
+  name: profile.name,
+  givenName: "Aditaya",
+  additionalName: "Kumar",
+  familyName: "Mishra",
+  alternateName: profile.aliases,
+  jobTitle: profile.jobTitles,
+  description: `${profile.name} is a Web Developer and Full Stack Developer (MERN) in Bangalore, India, Editor-in-Chief of the Journal of AI, Software & Web Technologies, and an Amazon author.`,
+  url: `${siteUrl}/`,
+  image: {
+    "@type": "ImageObject",
+    "@id": `${siteUrl}/#photo`,
+    url: `${siteUrl}/aditaya-kumar-mishra.jpg`,
+    contentUrl: `${siteUrl}/aditaya-kumar-mishra.jpg`,
+    width: 512,
+    height: 512,
+    caption: "Aditaya Kumar Mishra, Web Developer and Full Stack Developer",
+  },
+  sameAs: sameAsProfiles,
 };
 
 function SEO({
@@ -92,7 +118,7 @@ function SEO({
 }) {
   const location = useLocation();
   const currentPath = normalizePath(path || location.pathname || "/");
-  const fullTitle = fullTitleOverride || (title ? `${title} | ${profile.name}` : `${profile.name} | Full Stack Developer`);
+  const fullTitle = fullTitleOverride || (title ? `${title} | ${profile.name}` : `${profile.name} | Web Developer & Full Stack Developer`);
   const url = canonical || absoluteUrl(currentPath);
   const imageUrl = absoluteUrl(image);
   const keywordText = useMemo(() => {
@@ -118,6 +144,8 @@ function SEO({
             "Aditya Portfolio",
             "Aditaya Mishra Portfolio",
             "adityamishra52 portfolio",
+            "Aditaya Kumar Mishra Web Developer Portfolio",
+            "Aditaya Kumar Mishra Full Stack Developer Portfolio",
           ],
           description,
           isPartOf: { "@id": `${siteUrl}/#website` },
@@ -131,6 +159,7 @@ function SEO({
           breadcrumb: { "@id": `${url}#breadcrumb` },
           keywords: keywordText,
           inLanguage: "en-IN",
+          ...(currentPath === "/" || currentPath === "/about" ? { mainEntity: personEntity } : {}),
         },
         buildBreadcrumb(currentPath),
         ...extraGraph,
@@ -154,8 +183,8 @@ function SEO({
     ensureMeta('meta[name="profile:first_name"]', "content", "Aditaya");
     ensureMeta('meta[name="profile:last_name"]', "content", "Mishra");
     ensureMeta('meta[name="alternate-name"]', "content", aliasText);
-    ensureMeta('meta[name="subject"]', "content", `${profile.name} Full Stack Developer Portfolio`);
-    ensureMeta('meta[name="classification"]', "content", "Portfolio, Full Stack Developer, MERN Developer, React Developer, SEO, Website Testing");
+    ensureMeta('meta[name="subject"]', "content", `${profile.name} Web Developer and Full Stack Developer Portfolio`);
+    ensureMeta('meta[name="classification"]', "content", "Portfolio, Web Developer, Full Stack Developer, MERN Developer, React Developer, SEO, Website Testing");
     ensureMeta('meta[name="robots"]', "content", robots);
     ensureMeta('meta[name="googlebot"]', "content", robots);
     ensureMeta('meta[name="bingbot"]', "content", robots);

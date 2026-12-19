@@ -28,7 +28,7 @@ function Education() {
       <SEO
         title="Aditaya Education"
         path="/education"
-        description="Education details for Aditaya Kumar Mishra, Computer Science and Engineering graduate with hands-on MERN, AI, SEO, and web development project experience."
+        description="Education details for Aditaya Kumar Mishra, Web Developer and Full Stack Developer: Computer Science and Engineering graduate with hands-on MERN, AI, SEO, and web development project experience."
         keywords={["Aditaya education", "Aditaya Kumar Mishra education", "Aditaya computer science", "Aditaya CSE", "Aditaya academic profile"]}
       />
       <section className="page-section">

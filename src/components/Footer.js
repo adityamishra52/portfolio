@@ -2,9 +2,16 @@ import { Link } from "react-router-dom";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { FiArrowUp, FiMail, FiPhone } from "react-icons/fi";
 import { motion } from "framer-motion";
-import { navItems, profile } from "../data/portfolio";
+import { navItems, profile, socialProfiles } from "../data/portfolio";
 import { projects } from "../data/projects";
 import { trackEvent } from "../lib/analytics";
+import { SocialProfileLinks, socialIcons } from "./SocialProfiles";
+
+const socialButtonClass =
+  "inline-grid h-11 w-11 place-items-center rounded-full border border-slate-200/80 bg-white/75 text-slate-700 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-transparent hover:bg-gradient-to-br hover:from-teal-500 hover:to-cyan-500 hover:text-white hover:shadow-glow dark:border-white/10 dark:bg-white/10 dark:text-slate-200";
+
+// GitHub and LinkedIn have their own buttons below; these are the other profiles.
+const moreProfiles = socialProfiles.filter((item) => !["github", "linkedin"].includes(item.key));
 
 function Footer() {
   const containerVariants = {
@@ -132,29 +139,46 @@ function Footer() {
             </div>
 
             {/* Social Links + Back to top */}
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5 lg:shrink-0">
               <a
-                className="inline-grid h-11 w-11 place-items-center rounded-full border border-slate-200/80 bg-white/75 text-slate-700 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-transparent hover:bg-gradient-to-br hover:from-teal-500 hover:to-cyan-500 hover:text-white hover:shadow-glow dark:border-white/10 dark:bg-white/10 dark:text-slate-200"
+                className={socialButtonClass}
                 href={profile.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="me noreferrer"
                 onClick={() => trackEvent("Social", "GitHub Click", "Footer")}
-                aria-label="GitHub"
+                aria-label="Aditaya Kumar Mishra on GitHub"
                 title="GitHub"
               >
                 <FaGithub />
               </a>
               <a
-                className="inline-grid h-11 w-11 place-items-center rounded-full border border-slate-200/80 bg-white/75 text-slate-700 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-transparent hover:bg-gradient-to-br hover:from-teal-500 hover:to-cyan-500 hover:text-white hover:shadow-glow dark:border-white/10 dark:bg-white/10 dark:text-slate-200"
+                className={socialButtonClass}
                 href={profile.linkedin}
                 target="_blank"
-                rel="noreferrer"
+                rel="me noreferrer"
                 onClick={() => trackEvent("Social", "LinkedIn Click", "Footer")}
-                aria-label="LinkedIn"
+                aria-label="Aditaya Kumar Mishra on LinkedIn"
                 title="LinkedIn"
               >
                 <FaLinkedin />
               </a>
+              {moreProfiles.map((item) => {
+                const Icon = socialIcons[item.key];
+                return (
+                  <a
+                    key={item.key}
+                    className={socialButtonClass}
+                    href={item.url}
+                    target="_blank"
+                    rel="me noreferrer"
+                    onClick={() => trackEvent("Social", `${item.label} Click`, "Footer")}
+                    aria-label={`Aditaya Kumar Mishra on ${item.label}`}
+                    title={item.label}
+                  >
+                    <Icon />
+                  </a>
+                );
+              })}
               <button
                 className="inline-grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-teal-500 to-cyan-500 text-white shadow-glow transition duration-300 hover:-translate-y-1"
                 type="button"
@@ -172,9 +196,11 @@ function Footer() {
             className="mt-10 border-t border-slate-200/60 pt-6 text-center text-xs font-semibold text-slate-500 dark:border-white/10 dark:text-slate-400"
             variants={itemVariants}
           >
+            <SocialProfileLinks source="Footer" className="mb-3 leading-6" />
             <p>
               &copy; {new Date().getFullYear()} {profile.name}. Designed, built, and deployed end-to-end by one full-stack developer.
             </p>
+            <p className="mt-1">{profile.name}: Web Developer and Full Stack Developer, Bangalore, India.</p>
           </motion.div>
         </motion.div>
       </div>

@@ -19,7 +19,7 @@ export default function Gallery() {
       <SEO
         title="Aditaya Project Gallery"
         path="/gallery"
-        description="Aditaya Kumar Mishra project gallery with screenshots and previews from full stack MERN, AI, portfolio builder, donation, dashboard, and machine learning projects."
+        description="Aditaya Kumar Mishra (Web Developer and Full Stack Developer) project gallery with screenshots and previews from full stack MERN, AI, portfolio builder, donation, dashboard, and machine learning projects."
         keywords={["Aditaya gallery", "Aditaya project screenshots", "Aditaya portfolio gallery", "Aditaya Kumar Mishra gallery", "adityamishra52 gallery"]}
       />
       <section className="page-section">

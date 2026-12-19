@@ -183,7 +183,7 @@ function HireMe() {
       <SEO
         title="Hire Aditaya"
         path="/hire-me"
-        description="Hire Aditaya Kumar Mishra, Full Stack MERN Developer, to build fast, modern, SEO-ready web apps, dashboards, portfolio websites, AI tools, and premium business websites."
+        description="Hire Aditaya Kumar Mishra, Web Developer and Full Stack MERN Developer, to build fast, modern, SEO-ready web apps, dashboards, portfolio websites, AI tools, and premium business websites."
         keywords={["Hire Aditaya", "Hire Aditaya Kumar Mishra", "Aditaya freelance developer", "Aditaya MERN developer hire", "Aditaya web developer hire"]}
       />
       <section className="page-section">
