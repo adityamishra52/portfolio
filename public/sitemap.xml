@@ -74,6 +74,28 @@
     </image:image>
   </url>
   <url>
+    <loc>https://aditaya-portfolio.vercel.app/projects/socialbot</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://aditaya-portfolio.vercel.app/projects/socialbot-compose.png</image:loc>
+      <image:title>SocialBot by Aditaya Kumar Mishra: posts for LinkedIn, Facebook and Instagram</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aditaya-portfolio.vercel.app/projects/socialbot-writer.png</image:loc>
+      <image:title>SocialBot manuscript and book writer</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aditaya-portfolio.vercel.app/projects/socialbot-banner.png</image:loc>
+      <image:title>SocialBot banner and poster studio</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aditaya-portfolio.vercel.app/projects/socialbot-reel.png</image:loc>
+      <image:title>SocialBot site to reel tool</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://aditaya-portfolio.vercel.app/projects/optiresume</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>

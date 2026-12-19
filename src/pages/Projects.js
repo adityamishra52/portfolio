@@ -60,7 +60,7 @@ function Projects() {
       <SEO
         title="Aditaya Projects"
         path="/projects"
-        description="Featured projects by Aditaya Kumar Mishra, Web Developer and Full Stack Developer, including BoostPilot AI, ShopEase, OptiResume, Portfolio Builder, Care Contribution, CharityVibe, and Stock Market Prediction ML."
+        description="Featured projects by Aditaya Kumar Mishra, Web Developer and Full Stack Developer, including BoostPilot AI, ShopEase, SocialBot, OptiResume, Portfolio Builder, Care Contribution, CharityVibe, and Stock Market Prediction ML."
         keywords={["Aditaya projects", "Aditaya portfolio projects", "Aditaya Kumar Mishra projects", "Aditaya MERN projects", "Aditaya AI projects"]}
       />
       <section className="page-section">
@@ -70,7 +70,7 @@ function Projects() {
               Featured Projects
             </motion.span>
             <h1 className="page-title">
-              <AnimatedWords text="Aditaya Kumar Mishra projects: six production-style builds with clean UX and real impact" />
+              <AnimatedWords text="Aditaya Kumar Mishra projects: eight production-style builds with clean UX and real impact" />
             </h1>
             <motion.p variants={headerItem} className="mt-6 max-w-2xl text-lg text-slate-600 dark:text-slate-300">
               Each project demonstrates full-stack capabilities: responsive design, backend APIs, database integration, and deployment. Production-ready code with recruiter-friendly architecture.

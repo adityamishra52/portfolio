@@ -408,6 +408,8 @@ export const seoKeywords = [
   "Support Kindness",
   "Care Contribution",
   "CharityVibe",
+  "SocialBot",
+  "AI Social Media Tool",
   "OptiResume",
   "Portfolio Builder",
   "Stock Market Prediction ML",
