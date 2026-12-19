@@ -110,8 +110,8 @@ function SEO({
   keywords,
   canonical,
   path,
-  image = "/og-image.png",
-  imageAlt = "Aditaya Kumar Mishra full stack developer portfolio preview",
+  image = "/share-card.jpg",
+  imageAlt = "Aditaya Kumar Mishra, Web Developer and Full Stack Developer",
   jsonLd,
   robots = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   type = "website",
@@ -120,7 +120,8 @@ function SEO({
   const currentPath = normalizePath(path || location.pathname || "/");
   const fullTitle = fullTitleOverride || (title ? `${title} | ${profile.name}` : `${profile.name} | Web Developer & Full Stack Developer`);
   const url = canonical || absoluteUrl(currentPath);
-  const imageUrl = absoluteUrl(image);
+  // Link previews cannot show SVG, so a page that only has the placeholder uses the share card.
+  const imageUrl = absoluteUrl(image.endsWith(".svg") ? "/share-card.jpg" : image);
   const keywordText = useMemo(() => {
     const values = Array.isArray(keywords) ? [...seoKeywords, ...keywords] : seoKeywords;
     return [...new Set(values)].join(", ");
@@ -202,7 +203,7 @@ function SEO({
     ensureMeta('meta[property="og:url"]', "content", url);
     ensureMeta('meta[property="og:image"]', "content", imageUrl);
     ensureMeta('meta[property="og:image:secure_url"]', "content", imageUrl);
-    ensureMeta('meta[property="og:image:type"]', "content", "image/png");
+    ensureMeta('meta[property="og:image:type"]', "content", /\.jpe?g$/i.test(imageUrl) ? "image/jpeg" : "image/png");
     ensureMeta('meta[property="og:image:width"]', "content", "1200");
     ensureMeta('meta[property="og:image:height"]', "content", "630");
     ensureMeta('meta[property="og:image:alt"]', "content", imageAlt);

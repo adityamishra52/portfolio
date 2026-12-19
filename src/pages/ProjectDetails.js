@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { useMemo, useState } from "react";
 import { FiArrowLeft, FiArrowUpRight } from "react-icons/fi";
 import SEO from "../components/SEO";
+import ShareButtons from "../components/ShareButtons";
 import { getProjectBySlug, projects } from "../data/projects";
 import { siteUrl, profile } from "../data/portfolio";
 import Lightbox from "../components/Lightbox";
@@ -213,6 +214,11 @@ function ProjectDetails() {
                 </a>
               )}
             </div>
+            <ShareButtons
+              className="mt-6"
+              url={`${siteUrl}/projects/${project.slug}`}
+              title={`${project.title}, built by ${profile.name}`}
+            />
           </div>
 
           <div className={`min-h-[420px] rounded-3xl bg-gradient-to-br ${project.gradient} p-5 text-white shadow-soft sm:p-6`}>

@@ -267,7 +267,7 @@ function Contact() {
                 Aditaya Kumar Mishra on other sites
               </h2>
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                Web Developer and Full Stack Developer, researcher and author: these are my only official accounts.
+                Web Developer and Full Stack Developer, researcher and author: these are my official profiles.
               </p>
               <SocialProfileCards source="Contact" className="mt-5" />
             </section>

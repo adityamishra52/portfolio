@@ -183,6 +183,7 @@ export const navItems = [
   { label: "Experience", to: "/experience" },
   { label: "Education", to: "/education" },
   { label: "Publications", to: "/publications" },
+  { label: "Articles", to: "/articles" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -306,7 +307,7 @@ export const skills = [
 
 export const experiences = [
   {
-    title: "Web Developer / Website Testing & SEO Executive",
+    title: "Web Developer / Full Stack Developer / Website Testing & SEO Executive",
     company: "Manuscript Technomedia LLP",
     duration: "27 April 2026 - Present",
     responsibilities: [

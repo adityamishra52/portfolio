@@ -13,6 +13,14 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// The data files are plain ES modules without imports. Loading them as data: URLs works on every
+// Node version, although package.json does not declare "type": "module".
+const loadData = (name) =>
+  import(`data:text/javascript;charset=utf-8,${encodeURIComponent(readFileSync(path.join(__dirname, "..", "src", "data", name), "utf8"))}`);
+const { articles, parseInline } = await loadData("articles.js");
+const { projects } = await loadData("projects.js");
+const { education, experiences, navItems, professionalProfile, profile, skills } = await loadData("portfolio.js");
 const distDir = path.join(__dirname, "..", "dist");
 const siteUrl = "https://aditaya-portfolio.vercel.app";
 const authorName = "Aditaya Kumar Mishra";
@@ -436,6 +444,43 @@ const routes = [
   },
 ];
 
+routes.push(
+  {
+    path: "/articles",
+    title: "Articles on Web Development and SEO",
+    description:
+      "Practical articles by Aditaya Kumar Mishra, Web Developer and Full Stack Developer, on React, Vite, technical SEO and getting found online.",
+    keywords: ["Aditaya Kumar Mishra articles", "Aditaya Kumar Mishra blog", "React SEO", "Vite SEO", "technical SEO"],
+    schemaType: "CollectionPage",
+  },
+  ...articles.map((article) => ({
+    path: `/articles/${article.slug}`,
+    title: article.title,
+    description: article.description,
+    keywords: article.topics,
+    image: article.image,
+    imageAlt: `${article.title}, by ${authorName}`,
+    ogType: "article",
+    schemaType: "WebPage",
+    extraSchema: [
+      {
+        "@type": "BlogPosting",
+        "@id": `${siteUrl}/articles/${article.slug}#article`,
+        headline: article.title,
+        description: article.description,
+        image: `${siteUrl}${article.image}`,
+        datePublished: article.date,
+        dateModified: article.date,
+        url: `${siteUrl}/articles/${article.slug}`,
+        mainEntityOfPage: { "@id": `${siteUrl}/articles/${article.slug}#webpage` },
+        author: { "@type": "Person", "@id": `${siteUrl}/#person`, name: authorName, url: `${siteUrl}/about` },
+        keywords: article.topics.join(", "),
+        inLanguage: "en-IN",
+      },
+    ],
+  }))
+);
+
 const absoluteUrl = (value = "/") => {
   if (!value) return `${siteUrl}/`;
   if (value.startsWith("http")) return value;
@@ -467,6 +512,54 @@ const escapeAttr = (value) => String(value).replace(/&/g, "&amp;").replace(/"/g,
 const escapeHtml = (value) =>
   String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+// The text each page shows, as plain HTML for crawlers that do not run JavaScript. It comes from the
+// same data files as the React pages, so it always says what visitors see.
+const inlineHtml = (text) =>
+  parseInline(text)
+    .map((part) => {
+      if (part.type === "code") return `<code>${escapeHtml(part.text)}</code>`;
+      if (part.type === "link") return `<a href="${escapeAttr(part.href)}">${escapeHtml(part.text)}</a>`;
+      return escapeHtml(part.text);
+    })
+    .join("");
+const listHtml = (items = [], tag = "ul") => `<${tag}>${items.map((item) => `<li>${inlineHtml(item)}</li>`).join("")}</${tag}>`;
+const blockHtml = (block) => {
+  if (block.type === "h2") return `<h2>${escapeHtml(block.text)}</h2>`;
+  if (block.type === "code") return `<pre><code>${escapeHtml(block.text)}</code></pre>`;
+  if (block.type === "ul" || block.type === "ol") return listHtml(block.items, block.type);
+  return `<p>${inlineHtml(block.text)}</p>`;
+};
+const linkList = (items) =>
+  `<ul>${items.map((item) => `<li><a href="${item.href}">${escapeHtml(item.title)}</a>: ${escapeHtml(item.description)}</li>`).join("")}</ul>`;
+const projectList = linkList(projects.map((item) => ({ href: `/projects/${item.slug}`, title: item.title, description: item.description })));
+const articleList = linkList(articles.map((item) => ({ href: `/articles/${item.slug}`, title: item.title, description: item.description })));
+const experienceHtml = experiences
+  .map((job) => `<h2>${escapeHtml(job.title)}, ${escapeHtml(job.company)}</h2><p>${escapeHtml(job.duration)}</p>${listHtml(job.responsibilities)}`)
+  .join("");
+const section = (title, items) => (items?.length ? `<h2>${title}</h2>${listHtml(items)}` : "");
+
+const pageText = {
+  "/": `<p>${escapeHtml(profile.intro)}</p><h2>Projects</h2>${projectList}<h2>Articles</h2>${articleList}`,
+  "/about": `<h2>Professional timeline</h2>${professionalProfile.timeline
+    .map((item) => `<p>${escapeHtml(`${item.period}: ${item.title}, ${item.company}. ${item.detail}`)}</p>`)
+    .join("")}`,
+  "/skills": skills.map((group) => `<h2>${escapeHtml(group.group)}</h2><p>${escapeHtml(group.summary)}</p>${listHtml(group.items)}`).join(""),
+  "/projects": projectList,
+  "/experience": experienceHtml,
+  "/education": education.map((item) => `<h2>${escapeHtml(item.degree)}</h2><p>${escapeHtml(item.school)}, ${escapeHtml(item.detail)}</p>`).join(""),
+  "/articles": articleList,
+  ...Object.fromEntries(articles.map((article) => [`/articles/${article.slug}`, article.blocks.map(blockHtml).join("\n        ")])),
+  ...Object.fromEntries(
+    projects.map((item) => [
+      `/projects/${item.slug}`,
+      `<p>${escapeHtml(item.summary || "")}</p>${section("Highlights", item.highlights)}${section("Features", item.features)}${section("Challenges", item.challenges)}${section("Solutions", item.solutions)}${section("Results", item.results)}${section("Technology", item.tech)}`,
+    ])
+  ),
+};
+const siteLinks = [...navItems, { label: "Project gallery", to: "/gallery" }, { label: "Hire me", to: "/hire-me" }]
+  .map((item) => `<a href="${item.to}">${escapeHtml(item.label)}</a>`)
+  .join(" | ");
+
 const setMetaContent = (html, attr, value, matchValue) => {
   const tagRegex = new RegExp(`<meta[^>]*${attr}="${matchValue}"[\\s\\S]*?/?>`, "i");
   return html.replace(tagRegex, (tag) => tag.replace(/content="[^"]*"/, `content="${escapeAttr(value)}"`));
@@ -489,8 +582,9 @@ function renderRouteHtml(baseHtml, route) {
   const url = absoluteUrl(route.path);
   const fullTitle = route.fullTitle || `${route.title} | ${authorName}`;
   const keywordText = [...new Set([...baseKeywords, ...(route.keywords || [])])].join(", ");
-  const imageUrl = absoluteUrl(route.image || "/og-image.png");
-  const imageAlt = route.imageAlt || `${authorName} full stack developer portfolio preview`;
+  // Link previews cannot show SVG, so a page that only has the placeholder uses the share card.
+  const imageUrl = absoluteUrl(!route.image || route.image.endsWith(".svg") ? "/share-card.jpg" : route.image);
+  const imageAlt = route.imageAlt || `${authorName}, Web Developer and Full Stack Developer`;
   const profileList = profileLinks
     .map((item) => `<li>${escapeHtml(item.label)}: <a rel="me" href="${escapeAttr(item.url)}">${escapeHtml(item.text)}</a></li>`)
     .join("\n          ");
@@ -505,6 +599,8 @@ function renderRouteHtml(baseHtml, route) {
   html = setMetaContent(html, "property", url, "og:url");
   html = setMetaContent(html, "property", imageUrl, "og:image");
   html = setMetaContent(html, "property", imageUrl, "og:image:secure_url");
+  html = setMetaContent(html, "property", /\.jpe?g$/i.test(imageUrl) ? "image/jpeg" : "image/png", "og:image:type");
+  html = setMetaContent(html, "property", route.ogType || "website", "og:type");
   html = setMetaContent(html, "property", imageAlt, "og:image:alt");
   html = setMetaContent(html, "name", fullTitle, "twitter:title");
   html = setMetaContent(html, "name", route.description, "twitter:description");
@@ -564,11 +660,13 @@ function renderRouteHtml(baseHtml, route) {
       <main>
         <h1>${escapeHtml(fullTitle)}</h1>
         <p>${escapeHtml(route.description)}</p>${route.noscriptBody || ""}
+        ${pageText[route.path] || ""}
         <p><img src="/aditaya-kumar-mishra.jpg" alt="Aditaya Kumar Mishra, Web Developer and Full Stack Developer" width="512" height="512" /></p>
         <h2>Official profiles of Aditaya Kumar Mishra, Web Developer and Full Stack Developer</h2>
         <ul>
           ${profileList}
         </ul>
+        <nav>${siteLinks}</nav>
         <p><a href="/">Back to the Aditaya Kumar Mishra portfolio home page</a></p>
       </main>
     </noscript>`
