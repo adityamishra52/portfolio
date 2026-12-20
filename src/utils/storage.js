@@ -8,18 +8,6 @@ const sanitizeContactMessage = (message) => ({
   message: message.message.trim(),
 });
 
-const sanitizeHireRequest = (request) => ({
-  name: request.name.trim(),
-  email: request.email.trim(),
-  phone: request.phone?.trim() || "",
-  company: request.company.trim(),
-  subject: request.subject?.trim() || request.projectType.trim(),
-  projectType: request.projectType.trim(),
-  budget: request.budget.trim(),
-  timeline: request.timeline.trim(),
-  message: request.message.trim(),
-});
-
 const parseResponse = async (response) => {
   const contentType = response.headers.get("content-type") || "";
 
@@ -75,15 +63,20 @@ export const saveContactMessage = async (message) => {
   });
 };
 
-export const saveHireRequest = async (request) => {
-  const payload = sanitizeHireRequest(request);
-
-  return requestJson("/api/hire", {
+// `payload` comes from buildPayload in src/data/hireFlow.js, already trimmed.
+export const saveHireRequest = async (payload) =>
+  requestJson("/api/hire", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
-};
+
+export const trackHireRequest = async ({ referenceId, email }) =>
+  requestJson("/api/hire", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "track", referenceId: referenceId.trim(), email: email.trim() }),
+  });
 
 export const loginAdmin = async (secret) =>
   requestJson("/api/admin/login", {

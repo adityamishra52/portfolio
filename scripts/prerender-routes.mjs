@@ -20,6 +20,7 @@ const loadData = (name) =>
   import(`data:text/javascript;charset=utf-8,${encodeURIComponent(readFileSync(path.join(__dirname, "..", "src", "data", name), "utf8"))}`);
 const { articles, parseInline } = await loadData("articles.js");
 const { projects } = await loadData("projects.js");
+const { nextSteps, projectTypes } = await loadData("hireFlow.js");
 const { education, experiences, navItems, professionalProfile, profile, skills } = await loadData("portfolio.js");
 const distDir = path.join(__dirname, "..", "dist");
 const siteUrl = "https://aditaya-portfolio.vercel.app";
@@ -571,6 +572,10 @@ const pageText = {
   "/experience": experienceHtml,
   "/education": education.map((item) => `<h2>${escapeHtml(item.degree)}</h2><p>${escapeHtml(item.school)}, ${escapeHtml(item.detail)}</p>`).join(""),
   "/articles": articleList,
+  "/hire-me": `<h2>What I build</h2>${listHtml(projectTypes.map((type) => `${type.label}: ${type.hint}`))}<h2>What happens after you send a request</h2>${listHtml(
+    nextSteps.map((item) => `${item.title}. ${item.text}`),
+    "ol"
+  )}`,
   ...Object.fromEntries(articles.map((article) => [`/articles/${article.slug}`, article.blocks.map(blockHtml).join("\n        ")])),
   ...Object.fromEntries(
     projects.map((item) => [

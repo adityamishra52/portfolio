@@ -1,7 +1,11 @@
 const nodemailer = require("nodemailer");
 
+const escapeHtml = (value) =>
+  String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
 const buildMessageSummary = (entry) => {
   const lines = [
+    entry.referenceId ? `Reference ID: ${entry.referenceId}` : "",
     `Source: ${entry.source}`,
     `Name: ${entry.name}`,
     `Email: ${entry.email}`,
@@ -23,6 +27,7 @@ const buildMessageSummary = (entry) => {
 
 const buildHtmlSummary = (entry) => {
   const fields = [
+    ["Reference ID", entry.referenceId],
     ["Source", entry.source],
     ["Name", entry.name],
     ["Email", entry.email],
@@ -46,7 +51,7 @@ const buildHtmlSummary = (entry) => {
               ([label, value]) => `
                 <tr>
                   <td style="padding:8px 12px;border:1px solid #cbd5e1;font-weight:700;background:#f8fafc;">${label}</td>
-                  <td style="padding:8px 12px;border:1px solid #cbd5e1;">${String(value)}</td>
+                  <td style="padding:8px 12px;border:1px solid #cbd5e1;">${escapeHtml(value)}</td>
                 </tr>
               `
             )
@@ -55,7 +60,7 @@ const buildHtmlSummary = (entry) => {
       </table>
       <div style="margin-top:18px;padding:16px;border:1px solid #cbd5e1;border-radius:16px;background:#f8fafc;">
         <p style="margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#475569;">Message</p>
-        <p style="margin:0;white-space:pre-wrap;">${String(entry.message)}</p>
+        <p style="margin:0;white-space:pre-wrap;">${escapeHtml(entry.message)}</p>
       </div>
     </div>
   `;
@@ -109,6 +114,39 @@ const sendPortfolioNotification = async (entry) => {
   return { sent: true };
 };
 
+// Sent to the person who filled in the Hire Me form. It repeats nothing they typed, so the form
+// cannot be used to send someone else's words to a stranger.
+const sendHireConfirmation = async (entry) => {
+  const transporter = await getTransporter();
+
+  if (!transporter) {
+    return { sent: false, reason: "missing_credentials" };
+  }
+
+  const emailUser = process.env.EMAIL_USER;
+
+  await transporter.sendMail({
+    from: `"Aditaya Kumar Mishra" <${emailUser}>`,
+    to: entry.email,
+    subject: `I received your request (${entry.referenceId})`,
+    text: [
+      "Hello,",
+      "",
+      "Thank you for your request. I will read it and reply within 24 hours.",
+      "",
+      `Your reference ID: ${entry.referenceId}`,
+      "Check its status: https://aditaya-portfolio.vercel.app/hire-me#track",
+      "",
+      "If you did not send this request, you can ignore this email.",
+      "",
+      "Aditaya Kumar Mishra",
+    ].join("\n"),
+  });
+
+  return { sent: true };
+};
+
 module.exports = {
+  sendHireConfirmation,
   sendPortfolioNotification,
 };

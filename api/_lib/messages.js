@@ -1,3 +1,4 @@
+const { randomInt } = require("crypto");
 const { getDb, ObjectId } = require("./mongodb");
 
 const collectionMap = {
@@ -8,7 +9,7 @@ const collectionMap = {
 const DEFAULT_PAGE = 1;
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 50;
-const SEARCH_FIELDS = ["name", "email", "phone", "subject", "message", "projectType", "budget", "timeline", "company"];
+const SEARCH_FIELDS = ["name", "email", "phone", "subject", "message", "projectType", "budget", "timeline", "company", "referenceId"];
 const VALID_STATUSES = new Set(["new", "read", "replied", "archived"]);
 
 const getCollectionNames = (type) => {
@@ -25,6 +26,7 @@ const getPrimaryCollectionName = (type) => getCollectionNames(type)[0];
 
 const formatMessage = (document) => ({
   id: document._id.toString(),
+  referenceId: document.referenceId || "",
   source: document.source,
   status: document.status || (document.read ? "read" : "new"),
   name: document.name,
@@ -163,6 +165,23 @@ const createMessage = async (type, payload) => {
   return formatMessage({ ...document, _id: result.insertedId });
 };
 
+// Letters and digits that are hard to confuse when read aloud or typed (no 0/O, 1/I/L).
+const REFERENCE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+
+const createHireReference = () => {
+  const code = Array.from({ length: 6 }, () => REFERENCE_ALPHABET[randomInt(REFERENCE_ALPHABET.length)]).join("");
+  return `HIRE-${new Date().getFullYear()}-${code}`;
+};
+
+// Both the reference ID and the email must match. Callers pass plain strings only.
+const findHireRequest = async (referenceId, email) => {
+  if (!referenceId || !email) return null;
+  const db = await getDb();
+  const document = await db.collection(getPrimaryCollectionName("hire")).findOne({ referenceId: referenceId.toUpperCase() });
+  if (!document || document.email.toLowerCase() !== email.toLowerCase()) return null;
+  return formatMessage(document);
+};
+
 const findMessageById = async (id, type = "") => {
   const db = await getDb();
   const _id = new ObjectId(id);
@@ -282,6 +301,8 @@ const exportMessages = async (params) => {
 };
 
 module.exports = {
+  createHireReference,
+  findHireRequest,
   createMessage,
   deleteMessage,
   exportMessages,

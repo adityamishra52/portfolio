@@ -694,6 +694,7 @@ function Admin() {
               </div>
 
               <div className="mt-6 grid gap-4 md:grid-cols-2">
+                {drawerMessage.referenceId && <DetailField label="Reference ID" value={drawerMessage.referenceId} full />}
                 <DetailField label="Name" value={drawerMessage.name} />
                 <DetailField label="Email" value={drawerMessage.email} />
                 <DetailField label="Phone" value={drawerMessage.phone || "Not provided"} />

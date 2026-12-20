@@ -1,182 +1,220 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { FaCheckCircle } from "react-icons/fa";
-import { FiActivity, FiBarChart2, FiBriefcase, FiCheck, FiCopy, FiLayout, FiSearch, FiSend, FiShield, FiTool } from "react-icons/fi";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { motion } from "framer-motion";
+import { FiArrowLeft, FiArrowRight, FiCheck, FiCopy, FiMail, FiSend } from "react-icons/fi";
 import SEO from "../components/SEO";
-import { saveHireRequest } from "../utils/storage";
+import { BriefCard, ProofCard } from "../components/hire/HireAside";
+import { ContactStep, DetailsStep, FeaturesStep, PlanStep, ProjectStep, ReviewStep, RoleStep, stepHeadings } from "../components/hire/HireSteps";
+import TrackRequest from "../components/hire/TrackRequest";
+import { buildPayload, emptyContact, getBriefRows, getSteps, nextSteps, validateStep } from "../data/hireFlow";
+import { profile } from "../data/portfolio";
 import { trackEvent } from "../lib/analytics";
+import { clearDraft, loadDraft, newAnswers, saveDraft } from "../utils/hireDraft";
+import { saveHireRequest } from "../utils/storage";
 
-const initialForm = {
-  name: "",
-  email: "",
-  phone: "",
-  company: "",
-  subject: "",
-  projectType: "Portfolio Website",
-  budget: "",
-  timeline: "",
-  message: "",
-};
+const hasErrors = (errors) => Object.keys(errors).length > 0;
 
-const buildReferenceId = (prefix) => {
-  const year = new Date().getFullYear();
-  const random = Math.floor(10000 + Math.random() * 90000);
-  return `${prefix}-${year}-${random}`;
-};
+// Long mailto links are cut off by some mail apps, so the body is kept short.
+const buildMailto = (payload) =>
+  `mailto:${profile.email}?subject=${encodeURIComponent(`Project request: ${payload.subject}`)}&body=${encodeURIComponent(
+    `${payload.message.slice(0, 1400)}\n\n${payload.name}\n${payload.phone}`
+  )}`;
 
-const serviceCards = [
-  { icon: FiLayout, title: "Full Stack Web Development", description: "Modern frontend and backend delivery for full user workflows." },
-  { icon: FiBriefcase, title: "MERN App Development", description: "React, Node.js, Express, and MongoDB apps with scalable structure." },
-  { icon: FiTool, title: "Website Testing & Bug Fixing", description: "Fix broken UI, layout issues, routing bugs, and runtime problems." },
-  { icon: FiSearch, title: "SEO & Technical Cleanup", description: "SEO cleanup, metadata structure, crawl visibility, and indexing support." },
-  { icon: FiActivity, title: "Admin Dashboard Development", description: "Practical dashboards for updates, operations, content, and reporting." },
-  { icon: FiBarChart2, title: "Business Website Delivery", description: "Fast, premium, responsive websites tailored to a clear business goal." },
-];
-
-const processSteps = ["Requirement Review", "Initial Response", "Project Discussion", "Proposal & Timeline"];
-
-const projectTypes = ["Portfolio Website", "MERN Web App", "Admin Dashboard", "SEO Fix", "Bug Fixing", "Other"];
-
-const trustStats = [
-  { value: "5+", label: "real projects delivered" },
-  { value: "MERN", label: "specialized product workflow" },
-  { value: "SEO", label: "testing and optimization support" },
-];
-
-const ctaCards = [
-  {
-    title: "Best for client work",
-    description: "Use this page when you have a project brief, hiring need, internship opportunity, or business requirement.",
-  },
-  {
-    title: "Saved separately",
-    description: "Hire inquiries are stored separately from general contact messages and shown in their own admin tab.",
-  },
-];
-
-function HireSuccessCard({ referenceId, onCopy }) {
+function Stepper({ steps, currentIndex, reachable, goTo }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 18, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -12, scale: 0.98 }}
-      className="overflow-hidden rounded-[2rem] border border-emerald-400/30 bg-[linear-gradient(135deg,rgba(16,185,129,0.14),rgba(14,165,233,0.16))] p-5 shadow-soft backdrop-blur-xl"
-      aria-live="polite"
-    >
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="flex gap-4">
-          <motion.div
-            className="inline-grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-emerald-500/15 text-2xl text-emerald-600 dark:text-emerald-300"
-            initial={{ scale: 0.8 }}
-            animate={{ scale: [0.8, 1.08, 1] }}
-            transition={{ duration: 0.45 }}
-          >
-            <FaCheckCircle />
-          </motion.div>
-          <div>
-            <h3 className="text-xl font-black text-slate-950 dark:text-white">Project Inquiry Submitted</h3>
-            <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">
-              Thank you for your interest. Your project requirements have been received successfully and added to my hiring dashboard.
-            </p>
-            <p className="mt-3 text-sm font-semibold text-slate-700 dark:text-slate-200">Within 24 hours.</p>
-          </div>
+    <>
+      <div className="md:hidden">
+        <p className="text-sm font-bold text-slate-950 dark:text-white">
+          Step {currentIndex + 1} of {steps.length}: {steps[currentIndex].label}
+        </p>
+        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10" aria-hidden="true">
+          <div className="h-full rounded-full bg-teal-500 transition-[width] duration-300" style={{ width: `${((currentIndex + 1) / steps.length) * 100}%` }} />
         </div>
-        <button className="btn-secondary w-full sm:w-auto" type="button" onClick={onCopy} aria-label="Copy hire inquiry reference ID">
-          Copy Reference ID <FiCopy />
-        </button>
       </div>
+      <ol className="m-0 hidden list-none gap-2 p-0 md:flex" aria-label="Steps">
+        {steps.map((step, index) => {
+          const isCurrent = index === currentIndex;
+          const isDone = index < currentIndex;
+          return (
+            <li key={step.id} className="min-w-0 flex-1">
+              <button
+                type="button"
+                disabled={index > reachable}
+                aria-current={isCurrent ? "step" : undefined}
+                onClick={() => goTo(step.id)}
+                className={`w-full border-t-4 pb-1 pt-3 text-left text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-400/40 disabled:cursor-not-allowed ${
+                  isCurrent || isDone ? "border-teal-500" : "border-slate-200 dark:border-white/10"
+                } ${isCurrent ? "text-slate-950 dark:text-white" : "text-slate-500 dark:text-slate-400"}`}
+              >
+                <span className="flex items-center gap-1.5">
+                  {isDone && <FiCheck className="shrink-0 text-teal-600 dark:text-teal-300" aria-hidden="true" />}
+                  {step.label}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </>
+  );
+}
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_auto]">
-        <div className="rounded-2xl border border-white/40 bg-white/55 px-4 py-3 dark:border-white/10 dark:bg-white/5">
-          <p className="text-xs font-black uppercase tracking-wide text-slate-500 dark:text-slate-400">Reference ID</p>
-          <p className="mt-1 text-sm font-bold tracking-wide text-slate-900 dark:text-white">{referenceId}</p>
+function SuccessPanel({ result, onRestart }) {
+  const [copyMessage, setCopyMessage] = useState("");
+  const headingRef = useRef(null);
+  const panelRef = useRef(null);
+
+  // Runs once the panel is on the page. It is much shorter than the form it replaces.
+  useEffect(() => {
+    headingRef.current?.focus({ preventScroll: true });
+    panelRef.current?.scrollIntoView({ block: "start" });
+  }, []);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(result.referenceId);
+      setCopyMessage("Copied.");
+    } catch {
+      setCopyMessage("Could not copy. Select the ID and copy it yourself.");
+    }
+  };
+
+  return (
+    <div ref={panelRef} className="glass-panel p-6 md:p-10">
+      <span className="grid h-12 w-12 place-items-center rounded-full bg-teal-500/15 text-2xl text-teal-700 dark:text-teal-300">
+        <FiCheck aria-hidden="true" />
+      </span>
+      <h2 ref={headingRef} tabIndex={-1} className="mt-5 text-3xl font-bold leading-tight text-slate-950 outline-none dark:text-white">
+        Your request is in
+      </h2>
+      <p className="mt-3 max-w-xl">
+        I will read it and reply to <strong className="break-words text-slate-950 dark:text-white">{result.email}</strong> within 24 hours.
+        {result.confirmationSent ? " A copy of your reference ID is on its way to that address." : " Keep the reference ID below to check its status."}
+      </p>
+      <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <div>
+          <p className="text-sm text-slate-500 dark:text-slate-400">Reference ID</p>
+          <p className="select-all text-2xl font-bold text-slate-950 dark:text-white">{result.referenceId}</p>
         </div>
-        <div className="rounded-2xl border border-white/40 bg-white/55 px-4 py-3 dark:border-white/10 dark:bg-white/5">
-          <p className="text-xs font-black uppercase tracking-wide text-slate-500 dark:text-slate-400">Next Steps</p>
-          <ul className="mt-2 space-y-1 text-sm font-semibold text-slate-700 dark:text-slate-200">
-            {processSteps.map((step) => (
-              <li key={step} className="flex items-center gap-2">
-                <FiCheck className="shrink-0 text-teal-600 dark:text-teal-300" />
-                <span>{step}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <button className="btn-secondary" type="button" onClick={handleCopy}>
+          <FiCopy aria-hidden="true" /> Copy ID
+        </button>
+        <p className="text-sm" role="status">
+          {copyMessage}
+        </p>
       </div>
-    </motion.div>
+      <button className="btn-secondary mt-8" type="button" onClick={onRestart}>
+        Send another request
+      </button>
+    </div>
   );
 }
 
 function HireMe() {
-  const [form, setForm] = useState(initialForm);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [answers, setAnswers] = useState(loadDraft);
+  const [contact, setContact] = useState(emptyContact);
   const [errors, setErrors] = useState({});
-  const [success, setSuccess] = useState(null);
   const [submitError, setSubmitError] = useState("");
-  const [copyMessage, setCopyMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [success, setSuccess] = useState(null);
+  const panelRef = useRef(null);
+  const headingRef = useRef(null);
+  const shownStep = useRef(null);
+
+  const steps = getSteps(answers);
+  const firstIncomplete = steps.findIndex((step) => hasErrors(validateStep(step.id, answers, contact)));
+  const reachable = firstIncomplete === -1 ? steps.length - 1 : firstIncomplete;
+
+  // The step lives in the address (?step=details), so the browser's Back button goes back one step.
+  // A step that is not ready yet falls back to the first one that still needs an answer.
+  const requestedIndex = Math.max(steps.findIndex((step) => step.id === searchParams.get("step")), 0);
+  const currentIndex = Math.min(requestedIndex, reachable);
+  const step = steps[currentIndex];
+  const isReview = step.id === "review";
+  const rows = useMemo(() => getBriefRows(answers), [answers]);
 
   useEffect(() => {
-    if (!success) return undefined;
-    const timer = window.setTimeout(() => setSuccess(null), 8000);
-    return () => window.clearTimeout(timer);
-  }, [success]);
+    if (!success) saveDraft(answers);
+  }, [answers, success]);
 
+  // Bring the new step into view and move focus to its heading, but not on the first page load.
   useEffect(() => {
-    if (!copyMessage) return undefined;
-    const timer = window.setTimeout(() => setCopyMessage(""), 2500);
-    return () => window.clearTimeout(timer);
-  }, [copyMessage]);
-
-  const validate = () => {
-    const nextErrors = {};
-    if (!form.name.trim()) nextErrors.name = "Name is required.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) nextErrors.email = "Valid email is required.";
-    if (!form.company.trim()) nextErrors.company = "Company or organization is required.";
-    if (!form.projectType.trim()) nextErrors.projectType = "Project type is required.";
-    if (!form.budget.trim()) nextErrors.budget = "Budget is required.";
-    if (!form.timeline.trim()) nextErrors.timeline = "Timeline is required.";
-    if (form.message.trim().length < 20) nextErrors.message = "Message should be at least 20 characters.";
-    setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
-  };
-
-  const updateField = (field, value) => {
-    setForm((current) => ({ ...current, [field]: value }));
-    setErrors((current) => ({ ...current, [field]: "" }));
-  };
-
-  const handleCopyReference = async () => {
-    if (!success?.referenceId) return;
-
-    try {
-      await navigator.clipboard.writeText(success.referenceId);
-      setCopyMessage("Reference ID copied.");
-    } catch {
-      setCopyMessage("Could not copy reference ID.");
+    if (shownStep.current && shownStep.current !== step.id) {
+      headingRef.current?.focus({ preventScroll: true });
+      panelRef.current?.scrollIntoView({ block: "start" });
     }
+    shownStep.current = step.id;
+  }, [step.id]);
+
+  const update = (patch, field) => {
+    setAnswers((current) => ({ ...current, ...patch }));
+    if (field) setErrors((current) => ({ ...current, [field]: "" }));
+  };
+  const updateContact = (patch, field) => {
+    setContact((current) => ({ ...current, ...patch }));
+    if (field) setErrors((current) => ({ ...current, [field]: "" }));
   };
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    setSuccess(null);
+  const goTo = (stepId) => {
+    setErrors({});
     setSubmitError("");
-    if (!validate()) return;
+    setSearchParams(stepId === steps[0].id ? {} : { step: stepId });
+  };
 
+  const restart = () => {
+    clearDraft();
+    setAnswers(newAnswers());
+    setContact(emptyContact);
+    setErrors({});
+    setSubmitError("");
+    setSuccess(null);
+    setSearchParams({});
+  };
+
+  const send = async () => {
+    if (isSubmitting) return;
+    setSubmitError("");
     setIsSubmitting(true);
+    const payload = buildPayload(answers, contact);
 
     try {
-      trackEvent("Hire Me", "Hire Form Submitted", form.projectType);
-      await saveHireRequest(form);
-      setForm(initialForm);
-      setSuccess({ referenceId: buildReferenceId("HIRE") });
+      trackEvent("Hire Me", "Hire Form Submitted", payload.projectType);
+      const response = await saveHireRequest(payload);
+      // The dev server answers /api calls with the page itself. Only a reference ID proves the request was saved.
+      if (!response.referenceId) throw new Error("The server did not confirm your request.");
+      clearDraft();
+      setSuccess({ referenceId: response.referenceId, confirmationSent: Boolean(response.confirmationSent), email: payload.email });
       trackEvent("Hire Me", "Hire Form Success", "Hire Me Page");
     } catch (saveError) {
       trackEvent("Hire Me", "Hire Form Error", saveError.message || "Unknown hire error");
-      setSubmitError(saveError.message || "Could not save your hire request.");
+      setSubmitError(saveError.message || "Could not save your request.");
     } finally {
       setIsSubmitting(false);
     }
   };
+
+  const handleNext = (event) => {
+    event.preventDefault();
+    if (isReview) {
+      send();
+      return;
+    }
+
+    const nextErrors = validateStep(step.id, answers, contact);
+    setErrors(nextErrors);
+    if (hasErrors(nextErrors)) {
+      // Focus the first field, in page order, that needs attention.
+      const fields = [...event.currentTarget.querySelectorAll("[data-field]")];
+      fields.find((element) => nextErrors[element.dataset.field])?.focus();
+      return;
+    }
+    trackEvent("Hire Me", "Step Completed", step.label);
+    goTo(steps[currentIndex + 1].id);
+  };
+
+  const heading = stepHeadings[step.id];
+  const canSkip = step.id === "features" && !answers.features.length && !answers.have.length;
 
   return (
     <>
@@ -186,202 +224,109 @@ function HireMe() {
         description="Hire Aditaya Kumar Mishra, Web Developer and Full Stack MERN Developer, to build fast, modern, SEO-ready web apps, dashboards, portfolio websites, AI tools, and premium business websites."
         keywords={["Hire Aditaya", "Hire Aditaya Kumar Mishra", "Aditaya freelance developer", "Aditaya MERN developer hire", "Aditaya web developer hire"]}
       />
-      <section className="page-section">
-        <motion.div
-          className="relative overflow-hidden rounded-[2rem] border border-slate-200/70 bg-white/75 p-6 shadow-soft backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/55 md:p-8 xl:p-10"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgba(45,212,191,0.18),transparent_28%),radial-gradient(circle_at_86%_18%,rgba(56,189,248,0.14),transparent_24%),radial-gradient(circle_at_82%_72%,rgba(244,114,182,0.10),transparent_24%)]" />
-          <div className="grid gap-8 2xl:grid-cols-[1.04fr_.96fr]">
-            <div className="space-y-7">
-              <div className="space-y-5">
-                <span className="eyebrow">Hire Me</span>
-                <h1 className="page-title">Hire Aditaya Kumar Mishra to build fast, modern, SEO-ready web apps.</h1>
-                <p className="max-w-3xl text-lg leading-8 text-slate-600 dark:text-slate-300">
-                  This page is for professional work, freelance projects, internships, job roles, client inquiries, and
-                  product requests that need a serious scope, timeline, and budget discussion.
-                </p>
-              </div>
+      <section className="mx-auto w-[min(1220px,calc(100%-24px))] min-w-0 pb-20 pt-10 sm:pt-14">
+        <header className="max-w-3xl">
+          <h1 className="text-balance text-4xl font-black leading-tight text-slate-950 dark:text-white sm:text-5xl">Tell me what you want to build</h1>
+          <p className="mt-4 text-lg leading-8">
+            Answer a few short questions and I will reply within 24 hours. It is free to ask, and you can check{" "}
+            <a className="font-semibold text-teal-700 underline underline-offset-4 dark:text-teal-300" href="#track">
+              a request you already sent
+            </a>
+            .
+          </p>
+        </header>
 
-              <div className="grid gap-4 sm:grid-cols-3">
-                {trustStats.map((item) => (
-                  <div className="glass-card p-5" key={item.label}>
-                    <strong className="block text-2xl font-black text-slate-950 dark:text-white">{item.value}</strong>
-                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{item.label}</p>
-                  </div>
-                ))}
-              </div>
+        <div ref={panelRef} className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+          {success ? (
+            <SuccessPanel result={success} onRestart={restart} />
+          ) : (
+            <form className="glass-panel p-5 sm:p-8" onSubmit={handleNext} noValidate aria-label="Project request">
+              <Stepper steps={steps} currentIndex={currentIndex} reachable={reachable} goTo={goTo} />
 
-              <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {serviceCards.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div className="glass-panel h-full p-5" key={item.title}>
-                      <div className="inline-grid h-10 w-10 place-items-center rounded-2xl bg-slate-950 text-white dark:bg-white dark:text-slate-950">
-                        <Icon />
-                      </div>
-                      <h2 className="mt-3 text-base font-black text-slate-950 dark:text-white">{item.title}</h2>
-                      <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{item.description}</p>
-                    </div>
-                  );
-                })}
-              </div>
+              <motion.div key={step.id} className="mt-8" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25 }}>
+                <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-bold leading-snug text-slate-950 outline-none dark:text-white sm:text-3xl">
+                  {heading.title}
+                </h2>
+                <p className="mb-7 mt-2">{heading.text}</p>
 
-              <div className="grid gap-4 lg:grid-cols-3">
-                {ctaCards.map((item) => (
-                  <div className="glass-panel p-6" key={item.title}>
-                    <div className="inline-grid h-9 w-9 place-items-center rounded-2xl bg-teal-500/10 text-teal-700 dark:text-teal-300">
-                      <FaCheckCircle />
-                    </div>
-                    <h2 className="mt-3 text-lg font-black text-slate-950 dark:text-white">{item.title}</h2>
-                    <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{item.description}</p>
-                  </div>
-                ))}
-                <div className="glass-panel p-6">
-                  <div className="inline-grid h-9 w-9 place-items-center rounded-2xl bg-slate-950 text-white dark:bg-white dark:text-slate-950">
-                    <FiShield />
-                  </div>
-                  <h2 className="mt-3 text-lg font-black text-slate-950 dark:text-white">Professional flow</h2>
-                  <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                    I review the requirement, send an initial response, clarify scope, and then prepare the proposal and timeline.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="grid gap-5 self-start">
-              <motion.form
-                className="glass-panel grid gap-6 p-6 md:p-7 xl:p-8"
-                onSubmit={handleSubmit}
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.08 }}
-                aria-label="Hire me form"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div className="space-y-2">
-                    <span className="text-xs font-black uppercase tracking-wide text-slate-500 dark:text-slate-400">Project inquiry</span>
-                    <h2 className="text-2xl font-black text-slate-950 dark:text-white">Start a serious project conversation</h2>
-                    <p className="max-w-xl text-sm leading-6 text-slate-600 dark:text-slate-300">
-                      Share project type, budget, timeline, and scope so I can understand the work quickly.
-                    </p>
-                  </div>
-                  <div className="rounded-2xl border border-slate-200/70 bg-white/60 px-4 py-3 dark:border-white/10 dark:bg-white/5">
-                    <span className="text-xs font-black uppercase tracking-wide text-slate-500 dark:text-slate-400">Best for</span>
-                    <p className="mt-1 text-sm font-semibold text-slate-800 dark:text-slate-200">Client work and serious inquiries</p>
-                  </div>
-                </div>
-
-                <AnimatePresence initial={false}>
-                  {success && <HireSuccessCard referenceId={success.referenceId} onCopy={handleCopyReference} />}
-                </AnimatePresence>
-                {copyMessage && <p className="text-sm font-semibold text-teal-700 dark:text-teal-300">{copyMessage}</p>}
-
-                <div className="grid gap-5 md:grid-cols-2">
-                  <label className="form-label">
-                    <span>Name</span>
-                    <input className="form-input" value={form.name} onChange={(event) => updateField("name", event.target.value)} placeholder="Enter your name" aria-invalid={Boolean(errors.name)} />
-                    {errors.name && <small className="form-error">{errors.name}</small>}
-                  </label>
-
-                  <label className="form-label">
-                    <span>Email</span>
-                    <input className="form-input" type="email" value={form.email} onChange={(event) => updateField("email", event.target.value)} placeholder="Enter your email" aria-invalid={Boolean(errors.email)} />
-                    {errors.email && <small className="form-error">{errors.email}</small>}
-                  </label>
-
-                  <label className="form-label md:col-span-2">
-                    <span>Phone</span>
-                    <input className="form-input" type="tel" value={form.phone} onChange={(event) => updateField("phone", event.target.value)} placeholder="Optional phone number" />
-                  </label>
-                </div>
-
-                <label className="form-label">
-                  <span>Company / Organization</span>
-                  <input className="form-input" value={form.company} onChange={(event) => updateField("company", event.target.value)} placeholder="Company, startup, or organization" aria-invalid={Boolean(errors.company)} />
-                  {errors.company && <small className="form-error">{errors.company}</small>}
-                </label>
-
-                <label className="form-label">
-                  <span>Subject</span>
-                  <input className="form-input" value={form.subject} onChange={(event) => updateField("subject", event.target.value)} placeholder="Short summary of the project or role" />
-                </label>
-
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <label className="form-label">
-                    <span>Project Type</span>
-                    <select className="form-input" value={form.projectType} onChange={(event) => updateField("projectType", event.target.value)} aria-invalid={Boolean(errors.projectType)}>
-                      {projectTypes.map((item) => (
-                        <option key={item} value={item}>
-                          {item}
-                        </option>
-                      ))}
-                    </select>
-                    {errors.projectType && <small className="form-error">{errors.projectType}</small>}
-                  </label>
-
-                  <label className="form-label">
-                    <span>Budget</span>
-                    <input className="form-input" value={form.budget} onChange={(event) => updateField("budget", event.target.value)} placeholder="Example: INR 25k - 60k" aria-invalid={Boolean(errors.budget)} />
-                    {errors.budget && <small className="form-error">{errors.budget}</small>}
-                  </label>
-
-                  <label className="form-label sm:col-span-2">
-                    <span>Timeline</span>
-                    <input className="form-input" value={form.timeline} onChange={(event) => updateField("timeline", event.target.value)} placeholder="Example: 2-4 weeks" aria-invalid={Boolean(errors.timeline)} />
-                    {errors.timeline && <small className="form-error">{errors.timeline}</small>}
-                  </label>
-                </div>
-
-                <label className="form-label">
-                  <span>Message</span>
-                  <textarea
-                    className="form-input min-h-36 resize-y"
-                    value={form.message}
-                    onChange={(event) => updateField("message", event.target.value)}
-                    placeholder="Describe the project, scope, goals, current status, and what kind of help you need."
-                    aria-invalid={Boolean(errors.message)}
-                  />
-                  {errors.message && <small className="form-error">{errors.message}</small>}
-                </label>
-
-                {submitError && <p className="rounded-2xl bg-rose-500/10 p-4 font-semibold text-rose-700 dark:text-rose-300">{submitError}</p>}
-
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-sm leading-6 text-slate-500 dark:text-slate-400">
-                    Your request is securely stored in my hiring dashboard after the database confirms the submission.
-                  </p>
-                  <button className="btn-primary" type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>
-                    {isSubmitting ? "Saving..." : "Send Hire Request"} <FiSend />
-                  </button>
-                </div>
-              </motion.form>
-
-              <motion.div
-                className="glass-panel p-6"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.12 }}
-              >
-                <span className="text-xs font-black uppercase tracking-wide text-slate-500 dark:text-slate-400">Process</span>
-                <h2 className="mt-3 text-xl font-black text-slate-950 dark:text-white">What happens next</h2>
-                <div className="mt-5 grid gap-3">
-                  {processSteps.map((step, index) => (
-                    <div className="rounded-2xl border border-slate-200/70 bg-white/55 p-4 dark:border-white/10 dark:bg-white/5" key={step}>
-                      <div className="flex items-center gap-4">
-                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-teal-500/10 font-black text-teal-700 dark:text-teal-300">
-                          {index + 1}
-                        </span>
-                        <p className="m-0 font-semibold text-slate-700 dark:text-slate-200">{step}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                {step.id === "project" && <ProjectStep answers={answers} update={update} errors={errors} />}
+                {step.id === "details" && <DetailsStep answers={answers} update={update} errors={errors} />}
+                {step.id === "features" && <FeaturesStep answers={answers} update={update} />}
+                {step.id === "plan" && <PlanStep answers={answers} update={update} errors={errors} />}
+                {step.id === "role" && <RoleStep answers={answers} update={update} errors={errors} />}
+                {step.id === "contact" && <ContactStep contact={contact} updateContact={updateContact} errors={errors} />}
+                {isReview && <ReviewStep rows={rows} contact={contact} steps={steps} goTo={goTo} />}
               </motion.div>
-            </div>
-          </div>
-        </motion.div>
+
+              {submitError && (
+                <div className="mt-6 rounded-2xl bg-rose-500/10 p-4" role="alert">
+                  <p className="font-semibold text-rose-700 dark:text-rose-300">{submitError}</p>
+                  <p className="mt-1 text-sm">Your answers are still here. Try again, or send them to me by email instead.</p>
+                  <a className="btn-secondary mt-3" href={buildMailto(buildPayload(answers, contact))}>
+                    <FiMail aria-hidden="true" /> Send by email
+                  </a>
+                </div>
+              )}
+
+              <div className="mt-8 flex items-center justify-between gap-3 border-t border-slate-200/80 pt-6 dark:border-white/10">
+                {currentIndex > 0 ? (
+                  <button className="btn-secondary !w-auto" type="button" onClick={() => goTo(steps[currentIndex - 1].id)} disabled={isSubmitting}>
+                    <FiArrowLeft aria-hidden="true" /> Back
+                  </button>
+                ) : (
+                  <p className="text-sm">About 2 minutes</p>
+                )}
+                <button className="btn-primary !w-auto" type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>
+                  {isReview ? (isSubmitting ? "Sending..." : "Send request") : canSkip ? "Skip" : "Next"}
+                  {isReview ? <FiSend aria-hidden="true" /> : <FiArrowRight aria-hidden="true" />}
+                </button>
+              </div>
+
+              {rows.length > 0 && (
+                <p className="mt-5 text-sm text-slate-500 dark:text-slate-400">
+                  Answers are kept in this browser until you send them.{" "}
+                  <button type="button" className="min-h-11 font-semibold underline underline-offset-4" onClick={restart} disabled={isSubmitting}>
+                    Start over
+                  </button>
+                </p>
+              )}
+            </form>
+          )}
+
+          <aside className="grid min-w-0 gap-6 lg:sticky lg:top-28">
+            {!isReview && !success && <BriefCard rows={rows} />}
+            <ProofCard answers={answers} />
+          </aside>
+        </div>
+
+        <section className="mt-16">
+          <h2 className="text-3xl font-bold leading-tight text-slate-950 dark:text-white">What happens after you send it</h2>
+          <ol className="m-0 mt-6 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
+            {nextSteps.map((item, index) => (
+              <li key={item.title} className="border-t border-slate-300 pt-4 dark:border-white/20">
+                <h3 className="text-base font-bold leading-snug text-slate-950 dark:text-white">
+                  {index + 1}. {item.title}
+                </h3>
+                <p className="mt-1 text-sm leading-6">{item.text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-8">
+            Prefer to talk first? Email{" "}
+            <a className="break-words font-semibold text-teal-700 underline underline-offset-4 dark:text-teal-300" href={`mailto:${profile.email}`}>
+              {profile.email}
+            </a>{" "}
+            or call{" "}
+            <a className="whitespace-nowrap font-semibold text-teal-700 underline underline-offset-4 dark:text-teal-300" href={`tel:${profile.phone.replace(/\s/g, "")}`}>
+              {profile.phone}
+            </a>
+            .
+          </p>
+        </section>
+
+        <div className="mt-16">
+          <TrackRequest />
+        </div>
       </section>
     </>
   );
