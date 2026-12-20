@@ -49,7 +49,7 @@ export const stepHeadings = {
   project: { title: "What do you need to build?", text: "Choose everything that applies." },
   details: { title: "Tell me about it", text: "Only the description is required. Skip anything you don't know yet." },
   features: { title: "What should it include?", text: "Nothing here is required. A rough list helps me estimate." },
-  plan: { title: "Budget and timeline", text: "A rough range is enough. It is not a commitment." },
+  plan: { title: "Budget and timeline", text: "A rough range is enough. If it's small, I can suggest a first version that fits." },
   role: { title: "Tell me about the role", text: "The basics are enough to start a conversation." },
   contact: { title: "Where should I reply?", text: "I use these details only to answer this request." },
   review: { title: "Check your request", text: "Change anything that looks wrong, then send it." },
