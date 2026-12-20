@@ -68,9 +68,31 @@ const buildHtmlSummary = (entry) => {
 
 let transporterPromise = null;
 
+// Values pasted into the hosting settings often bring quotes or spaces along. Google also shows app
+// passwords in groups of four with spaces, which are not part of the password.
+const readSetting = (name) => (process.env[name] || "").replace(/[\s"']/g, "");
+
+// Says what looks wrong with the Gmail settings without writing their values to the log.
+const describeLoginProblem = () => {
+  const problems = [];
+  if (!/^[^@]+@[^@]+\.[^@]+$/.test(readSetting("EMAIL_USER"))) problems.push("EMAIL_USER is not a full email address");
+  if (!/^[a-z]{16}$/i.test(readSetting("EMAIL_APP_PASSWORD"))) problems.push("EMAIL_APP_PASSWORD is not a 16-letter Google app password");
+  return problems.join("; ") || "both settings have the right format, so the app password was revoked or belongs to a different account than EMAIL_USER";
+};
+
+// Adds that hint to the log when Gmail refuses the login, then lets the caller handle the error.
+const sendMail = async (transporter, mail) => {
+  try {
+    return await transporter.sendMail(mail);
+  } catch (error) {
+    if (error.code === "EAUTH") console.error("[email] Gmail refused the login: %s.", describeLoginProblem());
+    throw error;
+  }
+};
+
 const getTransporter = async () => {
-  const emailUser = process.env.EMAIL_USER;
-  const emailPassword = process.env.EMAIL_APP_PASSWORD;
+  const emailUser = readSetting("EMAIL_USER");
+  const emailPassword = readSetting("EMAIL_APP_PASSWORD");
 
   if (!emailUser || !emailPassword) {
     console.info("[email] Email credentials missing. Notifications skipped.");
@@ -99,9 +121,9 @@ const sendPortfolioNotification = async (entry) => {
     return { sent: false, reason: "missing_credentials" };
   }
 
-  const emailUser = process.env.EMAIL_USER;
+  const emailUser = readSetting("EMAIL_USER");
 
-  await transporter.sendMail({
+  await sendMail(transporter, {
     from: `"Portfolio Website" <${emailUser}>`,
     to: emailUser,
     replyTo: entry.email,
@@ -123,9 +145,9 @@ const sendHireConfirmation = async (entry) => {
     return { sent: false, reason: "missing_credentials" };
   }
 
-  const emailUser = process.env.EMAIL_USER;
+  const emailUser = readSetting("EMAIL_USER");
 
-  await transporter.sendMail({
+  await sendMail(transporter, {
     from: `"Aditaya Kumar Mishra" <${emailUser}>`,
     to: entry.email,
     subject: `I received your request (${entry.referenceId})`,
