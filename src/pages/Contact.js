@@ -21,7 +21,7 @@ const contactCards = [
   { icon: FiMail, label: "Email", value: profile.email, href: `mailto:${profile.email}`, cta: "Send Email", accent: "bg-teal-500/10 text-teal-700 dark:text-teal-300" },
   { icon: FiPhone, label: "Phone", value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}`, cta: "Call Now", accent: "bg-cyan-500/10 text-cyan-700 dark:text-cyan-300" },
   { icon: FaGithub, label: "GitHub", value: "github.com/adityamishra52", href: profile.github, cta: "Open Profile", accent: "bg-slate-950/10 text-slate-700 dark:bg-white/10 dark:text-white" },
-  { icon: FaLinkedin, label: "LinkedIn", value: "linkedin.com/in/aditayaKumarMishra", href: profile.linkedin, cta: "View Profile", accent: "bg-sky-500/10 text-sky-700 dark:text-sky-300" },
+  { icon: FaLinkedin, label: "LinkedIn", value: "linkedin.com/in/aditayakumarmishra", href: profile.linkedin, cta: "View Profile", accent: "bg-sky-500/10 text-sky-700 dark:text-sky-300" },
   {
     icon: FaWhatsapp,
     label: "WhatsApp",

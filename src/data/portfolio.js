@@ -34,9 +34,7 @@ export const profile = {
   resumeLabel: "Aditaya Kumar Mishra CV",
   image: "/api/profile-image",
   github: "https://github.com/adityamishra52",
-  linkedin: "https://www.linkedin.com/in/aditayaKumarMishra",
-  // Earlier LinkedIn address, kept so old links and search results still connect to this profile.
-  linkedinPrevious: "https://www.linkedin.com/in/aditaya-kumar-mishra",
+  linkedin: "https://www.linkedin.com/in/aditayakumarmishra",
   publynk: "https://www.publynk.com/aditayakumarmishra",
   amazonAuthor: "https://www.amazon.com/author/aditayakumarmishra",
   googleScholar: "https://scholar.google.com/citations?user=rSF1vJkAAAAJ",
@@ -50,7 +48,7 @@ export const profile = {
 // engines and AI assistants know these accounts belong to the same person as this portfolio.
 // Keep in sync with index.html, scripts/prerender-routes.mjs, public/llms.txt and public/humans.txt.
 export const socialProfiles = [
-  { key: "linkedin", label: "LinkedIn", handle: "linkedin.com/in/aditayaKumarMishra", url: profile.linkedin, description: "Professional profile: Web Developer and Full Stack Developer" },
+  { key: "linkedin", label: "LinkedIn", handle: "linkedin.com/in/aditayakumarmishra", url: profile.linkedin, description: "Professional profile: Web Developer and Full Stack Developer" },
   { key: "github", label: "GitHub", handle: "github.com/adityamishra52", url: profile.github, description: "Source code and open projects" },
   { key: "scholar", label: "Google Scholar", handle: "Google Scholar: rSF1vJkAAAAJ", url: profile.googleScholar, description: "Research articles and citations" },
   { key: "orcid", label: "ORCID", handle: "ORCID iD: 0009-0004-9922-6946", url: profile.orcid, description: "Researcher identifier" },
@@ -60,7 +58,6 @@ export const socialProfiles = [
 
 export const sameAsProfiles = [
   profile.linkedin,
-  profile.linkedinPrevious,
   profile.github,
   profile.googleScholar,
   "https://scholar.google.com/citations?hl=en&user=rSF1vJkAAAAJ",

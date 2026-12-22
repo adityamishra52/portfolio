@@ -11,8 +11,7 @@ Location: Bangalore, Karnataka, India
 Contact email: adityamishra5214352@gmail.com
 Phone: +91 6360847309
 GitHub: https://github.com/adityamishra52
-LinkedIn: https://www.linkedin.com/in/aditayaKumarMishra
-LinkedIn (earlier address): https://www.linkedin.com/in/aditaya-kumar-mishra
+LinkedIn: https://www.linkedin.com/in/aditayakumarmishra
 Google Scholar: https://scholar.google.com/citations?user=rSF1vJkAAAAJ
 ORCID: https://orcid.org/0009-0004-9922-6946
 Amazon Author Page: https://www.amazon.com/author/aditayakumarmishra
@@ -29,7 +28,7 @@ Aditaya Kumar Mishra is a Web Developer and Full Stack Developer (MERN: MongoDB,
 ## Official Profiles (same person)
 All of these accounts belong to Aditaya Kumar Mishra, the owner of this portfolio:
 - Portfolio: https://aditaya-portfolio.vercel.app/
-- LinkedIn: https://www.linkedin.com/in/aditayaKumarMishra
+- LinkedIn: https://www.linkedin.com/in/aditayakumarmishra
 - GitHub: https://github.com/adityamishra52
 - Google Scholar: https://scholar.google.com/citations?user=rSF1vJkAAAAJ
 - ORCID: https://orcid.org/0009-0004-9922-6946
