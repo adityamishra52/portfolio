@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import SEO from "../components/SEO";
+import { pageMeta } from "../data/pageMeta";
 import { education } from "../data/portfolio";
 
 function Education() {
@@ -25,12 +26,7 @@ function Education() {
 
   return (
     <>
-      <SEO
-        title="Aditaya Education"
-        path="/education"
-        description="Education details for Aditaya Kumar Mishra, Web Developer and Full Stack Developer: Computer Science and Engineering graduate with hands-on MERN, AI, SEO, and web development project experience."
-        keywords={["Aditaya education", "Aditaya Kumar Mishra education", "Aditaya computer science", "Aditaya CSE", "Aditaya academic profile"]}
-      />
+      <SEO {...pageMeta["/education"]} path="/education" />
       <section className="page-section">
         <div className="section-heading">
           <span className="eyebrow">Education</span>

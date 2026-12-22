@@ -4,6 +4,7 @@ import { FiArrowRight, FiAward, FiBookOpen, FiExternalLink, FiFileText, FiFeathe
 import { FaAmazon } from "react-icons/fa";
 import SEO from "../components/SEO";
 import Reveal, { EASE_OUT } from "../components/Reveal";
+import { pageMeta } from "../data/pageMeta";
 import { profile, sameAsProfiles, scholarlyProfile, siteUrl } from "../data/portfolio";
 import { trackEvent } from "../lib/analytics";
 
@@ -105,28 +106,8 @@ function Publications() {
   return (
     <>
       <SEO
-        title="Publications, Editorial Board & Books"
+        {...pageMeta["/publications"]}
         path="/publications"
-        description="Aditaya Kumar Mishra (ORCID 0009-0004-9922-6946), Web Developer and Full Stack Developer, is Editor-in-Chief of the Journal of AI, Software & Web Technologies (JAISW), a published researcher on Google Scholar, and Amazon author of the novel The Thread Between Us."
-        keywords={[
-          "Aditaya publications",
-          "Aditaya Kumar Mishra publications",
-          "Aditaya Kumar Mishra Editor-in-Chief",
-          "JAISW Editor-in-Chief",
-          "Aditaya Kumar Mishra ORCID",
-          "0009-0004-9922-6946",
-          "Aditaya Kumar Mishra JAISW",
-          "Aditaya Kumar Mishra research paper",
-          "Aditaya Kumar Mishra book",
-          "Aditaya Kumar Mishra author",
-          "The Thread Between Us Aditaya Kumar Mishra",
-          "Browser-First E-mail Extraction Service",
-          "Aditaya Kumar Mishra Amazon author",
-          "Aditaya Kumar Mishra author page",
-          "Aditaya Kumar Mishra Publynk",
-          "Aditaya Mishra Google Scholar",
-          "Aditaya Mishra ORCID",
-        ]}
         jsonLd={publicationsJsonLd}
       />
 

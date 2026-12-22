@@ -1,6 +1,10 @@
+// `metaTitle` and `metaDescription` are what search results show. Keep descriptions under about 160 characters.
 export const projects = [
   {
     slug: "boostpilot-ai",
+    metaTitle: "BoostPilot AI: Content Tool for Creators",
+    metaDescription:
+      "BoostPilot AI checks a creator's images and videos, then suggests captions, hooks, hashtags and thumbnail ideas. See the features and screenshots.",
     title: "BoostPilot AI",
     category: "AI Creator Platform",
     type: "Featured",
@@ -65,6 +69,9 @@ export const projects = [
   },
   {
     slug: "shopease",
+    metaTitle: "ShopEase: Online Store with Razorpay",
+    metaDescription:
+      "ShopEase is an online clothing store with Razorpay, Pay on Delivery, order tracking emails and a full admin panel. See how it was built, with screenshots.",
     title: "ShopEase",
     category: "E-commerce Platform",
     type: "E-commerce",
@@ -172,6 +179,9 @@ export const projects = [
   },
   {
     slug: "socialbot",
+    metaTitle: "SocialBot: AI Social Media Studio",
+    metaDescription:
+      "SocialBot writes and publishes a separate post for LinkedIn, Facebook and Instagram, and makes reels, banners and email campaigns. See how it works.",
     title: "SocialBot",
     category: "AI Social Media Platform",
     type: "SaaS",
@@ -265,6 +275,9 @@ export const projects = [
   },
   {
     slug: "optiresume",
+    metaTitle: "OptiResume: AI Resume Builder",
+    metaDescription:
+      "OptiResume is an AI resume builder: upload or start a resume, edit it with a live preview, and export to PDF, Word or HTML. See how it was built.",
     title: "OptiResume",
     category: "AI Resume Builder",
     type: "Live",
@@ -363,6 +376,9 @@ export const projects = [
   },
   {
     slug: "portfolio-builder",
+    metaTitle: "Portfolio Builder: Resume to Website Tool",
+    metaDescription:
+      "Portfolio Builder turns a resume into a personal website with guided steps, ready-made templates and a dashboard. No code needed. See the case study.",
     title: "Portfolio Builder",
     category: "AI Portfolio Builder",
     type: "SaaS",
@@ -450,6 +466,9 @@ export const projects = [
   },
   {
     slug: "support-kindness",
+    metaTitle: "Care Contribution: Community Support Website",
+    metaDescription:
+      "Care Contribution is a community support website with initiative pages, a photo gallery, transparency reports and an admin dashboard. See the case study.",
     title: "Care Contribution",
     category: "Community Impact Platform",
     type: "Community",
@@ -512,6 +531,9 @@ export const projects = [
   },
   {
     slug: "charityvibe",
+    metaTitle: "CharityVibe: Donation Website",
+    metaDescription:
+      "CharityVibe is a donation website with clear paths to donate, volunteer or ask for support, on phone and desktop. See the case study and screenshots.",
     title: "CharityVibe",
     category: "Donation Platform",
     type: "Donation",
@@ -563,6 +585,9 @@ export const projects = [
   },
   {
     slug: "stock-market-prediction-ml",
+    metaTitle: "Stock Market Prediction with Machine Learning",
+    metaDescription:
+      "A Python project that prepares past stock market data and tests machine learning models on it, using Pandas and Scikit-learn. See the approach and code.",
     title: "Stock Market Prediction ML",
     category: "Machine Learning",
     type: "ML",

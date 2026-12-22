@@ -126,19 +126,10 @@ function ProjectDetails() {
   return (
     <>
       <SEO
-        title={`${project.title} by Aditaya`}
+        title={project.metaTitle}
         path={`/projects/${project.slug}`}
-        description={`${project.title} case study by Aditaya Kumar Mishra, Web Developer and Full Stack Developer. ${project.description}`}
-        keywords={[
-          `${project.title} Aditaya`,
-          `${project.title} Aditaya Kumar Mishra`,
-          `Aditaya ${project.category}`,
-          "Aditaya project",
-          "Aditaya portfolio project",
-          project.title,
-          project.category,
-          ...project.tech,
-        ]}
+        description={project.metaDescription}
+        keywords={[project.title, project.category, ...project.tech]}
         image={previewImage}
         imageAlt={project.previewAlt || `${project.title} project preview`}
         jsonLd={jsonLd}

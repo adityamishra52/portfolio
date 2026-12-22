@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
+import { pageMeta } from "../data/pageMeta";
 import { skills } from "../data/portfolio";
 import { FaReact, FaNode, FaDatabase, FaGithub, FaPython } from "react-icons/fa";
 import { SiTypescript, SiMongodb, SiTailwindcss, SiExpress, SiReactquery, SiFastapi, SiSupabase, SiVite } from "react-icons/si";
@@ -58,12 +59,7 @@ function Skills() {
 
   return (
     <>
-      <SEO
-        title="Aditaya Skills"
-        path="/skills"
-        description="Skills of Aditaya Kumar Mishra, Web Developer and Full Stack Developer, across React, Vite, TanStack Query, Tailwind CSS, Node.js, Express, Python, FastAPI, MongoDB, Supabase, Docker, AWS SES, polystore architecture, SEO, deployment, AI web app development, testing, and MERN projects."
-        keywords={["Aditaya skills", "Aditaya developer skills", "Aditaya React skills", "Aditaya MERN skills", "Aditaya SEO skills"]}
-      />
+      <SEO {...pageMeta["/skills"]} path="/skills" />
 
       <section className="page-section">
         {/* Header */}

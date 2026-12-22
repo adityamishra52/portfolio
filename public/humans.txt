@@ -1,6 +1,6 @@
 /* TEAM */
 Owner: Aditaya Kumar Mishra
-Aliases: Aditaya, Aditya, Aditaya Mishra, Aditya Mishra, adityamishra52, Aditaya Kumar, Aditaya K. Mishra, A. K. Mishra
+Aliases: Aditaya Mishra, A. Mishra, adityamishra52
 Role: Web Developer and Full Stack Developer
 Contact: adityamishra5214352@gmail.com
 Location: India
@@ -18,4 +18,4 @@ URL: https://aditaya-portfolio.vercel.app
 Built with: React, Vite, Tailwind CSS, JavaScript
 Focus: MERN stack development, SEO, website testing, AI web apps, dashboards, portfolio builder products, portfolio and business websites
 Language: English
-Last update: 2026-12-19
+Last update: 2026-12-22

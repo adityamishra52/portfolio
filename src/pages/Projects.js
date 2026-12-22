@@ -8,6 +8,7 @@ import ProjectImage from "../components/ProjectImage";
 import Reveal, { EASE_OUT } from "../components/Reveal";
 import AnimatedWords from "../components/AnimatedWords";
 import CountUp from "../components/CountUp";
+import { pageMeta } from "../data/pageMeta";
 import { projects } from "../data/projects";
 import { trackEvent } from "../lib/analytics";
 
@@ -57,12 +58,7 @@ function Projects() {
 
   return (
     <>
-      <SEO
-        title="Aditaya Projects"
-        path="/projects"
-        description="Featured projects by Aditaya Kumar Mishra, Web Developer and Full Stack Developer, including BoostPilot AI, ShopEase, SocialBot, OptiResume, Portfolio Builder, Care Contribution, CharityVibe, and Stock Market Prediction ML."
-        keywords={["Aditaya projects", "Aditaya portfolio projects", "Aditaya Kumar Mishra projects", "Aditaya MERN projects", "Aditaya AI projects"]}
-      />
+      <SEO {...pageMeta["/projects"]} path="/projects" />
       <section className="page-section">
         <motion.div variants={headerContainer} initial="hidden" animate="visible">
           <div className="section-heading mb-10">

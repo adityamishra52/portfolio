@@ -5,9 +5,8 @@
 // previously every route served the same shell whose static canonical always
 // pointed at "/", so Google treated sub-pages as duplicates of the homepage.
 //
-// Metadata below mirrors the <SEO ...> props used in src/pages/*.js and the
-// arrays in src/data/portfolio.js / src/data/projects.js. Keep them in sync
-// if the page copy changes.
+// Titles, descriptions and keywords come from src/data (pageMeta.js, projects.js,
+// services.js, articles.js), the same files the <SEO ...> props in src/pages use.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -21,7 +20,9 @@ const loadData = (name) =>
 const { articles, parseInline } = await loadData("articles.js");
 const { projects } = await loadData("projects.js");
 const { nextSteps, projectTypes } = await loadData("hireFlow.js");
-const { education, experiences, navItems, professionalProfile, profile, skills } = await loadData("portfolio.js");
+const { pageMeta } = await loadData("pageMeta.js");
+const { PRICE_NOTE, QUOTE_NOTE, formatPrice, getServiceBySlug, serviceListSchema, servicePath, serviceSchema, services, servicesPage } = await loadData("services.js");
+const { education, experiences, navItems, professionalProfile, profile, seoKeywords, skills } = await loadData("portfolio.js");
 const distDir = path.join(__dirname, "..", "dist");
 const siteUrl = "https://aditaya-portfolio.vercel.app";
 const authorName = "Aditaya Kumar Mishra";
@@ -57,12 +58,6 @@ const sameAsProfiles = [
   "https://www.amazon.in/dp/B0H4WSLB1D",
   `${siteUrl}/`,
 ];
-const personAliases = [
-  "Aditaya", "Aditya", "Aditaya Mishra", "Aditya Mishra", "Aditaya Kumar", "Aditya Kumar", "Aditaya Kumar Mishra",
-  "Aditya Kumar Mishra", "adityamishra52", "Aditaya K. Mishra", "Aditaya K Mishra", "Aditaya Kr Mishra", "Aditaya Kr. Mishra",
-  "A. K. Mishra", "A. Mishra", "Aaditya Mishra", "Aditaya Mishra Web Developer", "Aditaya Mishra Full Stack Developer",
-  "aditayakumarmishra", "AditayaKumarMishra",
-];
 const jobTitles = ["Full Stack Developer", "Web Developer", "Full Stack Web Developer", "MERN Stack Developer"];
 // The person this site is about, as the main entity of the home and about pages (ProfilePage).
 const personEntity = {
@@ -72,7 +67,7 @@ const personEntity = {
   givenName: "Aditaya",
   additionalName: "Kumar",
   familyName: "Mishra",
-  alternateName: personAliases,
+  alternateName: profile.aliases,
   jobTitle: jobTitles,
   description: `${authorName} is a Web Developer and Full Stack Developer (MERN) in Bangalore, India, Editor-in-Chief of the Journal of AI, Software & Web Technologies, and an Amazon author.`,
   url: `${siteUrl}/`,
@@ -91,284 +86,74 @@ const personEntity = {
 const paperTitle =
   "Building a Browser-First E-mail Extraction Service: Lessons from Parsing, Authentication, and Launch Defects";
 
-const baseKeywords = [
-  "Aditaya",
-  "Aditya",
-  "Aditaya Kumar Mishra",
-  "Aditya Kumar Mishra",
-  "Aditaya Mishra",
-  "Aditya Mishra",
-  "Aditaya Portfolio",
-  "Aditya Portfolio",
-  "Aditaya Kumar Mishra Portfolio",
-  "Aditya Kumar Mishra Portfolio",
-  "Aditaya Developer Portfolio",
-  "Aditaya Full Stack Developer",
-  "Aditaya MERN Developer",
-  "Aditaya React Developer",
-  "Aditaya Web Developer",
-  "adityamishra52",
-  "adityamishra52 portfolio",
-  "adityamishra5214352",
-  "Aditaya Bangalore Developer",
-  "Aditaya Kumar Mishra Bangalore",
-  "Full Stack Developer",
-  "MERN Stack Developer",
-  "React Developer",
-  "Node.js Developer",
-  "MongoDB Developer",
-  "JavaScript Developer",
-  "Frontend Developer",
-  "Backend Developer",
-  "Web Developer India",
-  "SEO Expert",
-  "Website Tester",
-  "Portfolio Developer",
-  "AI Web Developer",
-  "Machine Learning Developer",
-  "Data Analyst",
-  "Python Developer",
-  "Docker Developer",
-  "AWS SES",
-  "Polystore Architecture",
-  "Vite Developer",
-  "Tailwind CSS Developer",
-  "Web Developer",
-  "Full Stack Web Developer",
-  "Aditaya Kumar",
-  "Aditaya K Mishra",
-  "Aditaya Kr Mishra",
-  "aditayakumarmishra",
-  "Aditaya Kumar Mishra Web Developer",
-  "Aditaya Kumar Mishra Full Stack Developer",
-  "Aditaya Mishra Web Developer",
-  "Aditaya Mishra Full Stack Developer",
-  "Aditaya Kumar Web Developer",
-  "Aditaya Kumar Full Stack Developer",
-  "Web Developer Bangalore",
-  "Full Stack Developer Bangalore",
-  "Full Stack Developer India",
-  "Aditaya Kumar Mishra LinkedIn",
-  "Aditaya Kumar Mishra GitHub",
-  "Aditaya Kumar Mishra Google Scholar",
-  "Aditaya Kumar Mishra ORCID",
-  "Aditaya Kumar Mishra Amazon author",
-  "Aditaya Kumar Mishra Publynk",
-];
-
-const alternateNames = [
-  `${authorName} Portfolio`,
-  "Aditaya Portfolio",
-  "Aditya Portfolio",
-  "Aditaya Mishra Portfolio",
-  "adityamishra52 portfolio",
-  "Aditaya Kumar Mishra Web Developer Portfolio",
-  "Aditaya Kumar Mishra Full Stack Developer Portfolio",
-];
-
-const projectMeta = [
-  {
-    slug: "boostpilot-ai",
-    title: "BoostPilot AI",
-    category: "AI Creator Platform",
-    description:
-      "AI-powered content optimization platform for creators. It analyzes images and videos, then generates captions, hooks, hashtags, platform suggestions, thumbnail ideas, and export-ready insight reports.",
-    tech: ["React", "Vite", "TypeScript", "Tailwind CSS", "Node.js", "Express", "MongoDB", "GridFS", "JWT", "AI API", "Vercel", "Render"],
-    image: "/projects/boostpilot-ai-dashboard.png",
-    imageAlt: "BoostPilot AI content analysis dashboard",
-  },
-  {
-    slug: "shopease",
-    title: "ShopEase",
-    category: "E-commerce Platform",
-    description:
-      "Full-stack e-commerce store for shirts and jeans across India, with delivery checks by state and district, Razorpay online payments and Pay on Delivery, order tracking emails, a PIN-protected admin panel, and search-engine-ready pages.",
-    tech: ["Next.js 16", "React 19", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Mongoose", "Razorpay", "Google Sign-In", "JWT", "Brevo Email", "Schema.org SEO", "Vercel", "Render"],
-    image: "/projects/shopease-home.png",
-    imageAlt: "ShopEase online store home page with shirts and jeans banner",
-  },
-  {
-    slug: "socialbot",
-    title: "SocialBot",
-    category: "AI Social Media Platform",
-    description: "AI social media studio that writes a separate post for LinkedIn, Facebook and Instagram, publishes it, and also makes reels, banners, email campaigns, manuscripts and books from one dashboard.",
-    tech: [
-      "React",
-      "TanStack Start",
-      "Vite",
-      "TypeScript",
-      "Node.js",
-      "MongoDB",
-      "Google Gemini API",
-      "LinkedIn API",
-      "Meta Graph API",
-      "Three.js",
-      "Nodemailer",
-      "Vitest",
-      "Vercel",
-    ],
-    image: "/projects/socialbot-compose.png",
-    imageAlt: "SocialBot review screen with separate LinkedIn, Facebook and Instagram posts",
-  },
-  {
-    slug: "optiresume",
-    title: "OptiResume",
-    category: "AI Resume Builder",
-    description:
-      "OptiResume is an AI-powered resume builder and resume optimization platform that helps users create professional resumes, upload existing resumes, edit content, preview templates, and export resumes in multiple formats.",
-    tech: ["React", "Vite", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "JWT Authentication", "PDF Generation", "DOCX Generation"],
-    image: "/projects/fallback.svg",
-    imageAlt: "OptiResume live product screenshot placeholder",
-  },
-  {
-    slug: "portfolio-builder",
-    title: "Portfolio Builder",
-    category: "AI Portfolio Builder",
-    description:
-      "AI-powered portfolio builder that turns a resume into a polished, responsive professional website with guided setup, template selection, dashboard management, and no-code publishing.",
-    tech: ["React", "Vite", "Tailwind CSS", "JavaScript", "Responsive Design", "Dashboard UI", "Template System", "Vercel"],
-    image: "/projects/portfolio-builder-home.png",
-    imageAlt: "Portfolio Builder AI portfolio maker landing page",
-  },
-  {
-    slug: "support-kindness",
-    title: "Care Contribution",
-    category: "Community Impact Platform",
-    description:
-      "Community kindness platform for animal feeding, poor people help, tree plantation, food distribution, transparency reports, gallery, contact, and admin dashboard.",
-    tech: ["React", "Vite", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Admin Dashboard", "Image Upload", "Vercel", "Render"],
-    image: "/projects/support-kindness-homepage.png",
-    imageAlt: "Care Contribution community support homepage",
-  },
-  {
-    slug: "charityvibe",
-    title: "CharityVibe",
-    category: "Donation Platform",
-    description:
-      "Donation and charity support platform with donation flow, volunteer and support pages, responsive UI, and community-focused design.",
-    tech: ["React", "Node.js", "Express", "MongoDB", "Donation Flow", "Email/OTP", "Vercel", "Render"],
-    image: "/projects/charityvibe-donation-page.png",
-    imageAlt: "CharityVibe donation platform page",
-  },
-  {
-    slug: "stock-market-prediction-ml",
-    title: "Stock Market Prediction ML",
-    category: "Machine Learning",
-    description:
-      "Machine learning-based stock market prediction project that analyzes historical market data and generates predictive insights using data science and forecasting techniques.",
-    tech: ["Python", "Machine Learning", "Pandas", "NumPy", "Scikit-learn", "Data Analysis", "Predictive Modeling"],
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop",
-    imageAlt: "Stock market prediction project visual",
-  },
-];
-
-const projectRoutes = projectMeta.map((project) => ({
+const projectRoutes = projects.map((project) => ({
   path: `/projects/${project.slug}`,
-  title: `${project.title} by Aditaya`,
-  description: `${project.title} case study by Aditaya Kumar Mishra, Web Developer and Full Stack Developer. ${project.description}`,
-  keywords: [
-    `${project.title} Aditaya`,
-    `${project.title} Aditaya Kumar Mishra`,
-    `Aditaya ${project.category}`,
-    "Aditaya project",
-    "Aditaya portfolio project",
-    project.title,
-    project.category,
-    ...project.tech,
-  ],
-  image: project.image,
-  imageAlt: project.imageAlt,
+  title: project.metaTitle,
+  h1: project.title,
+  description: project.metaDescription,
+  keywords: [project.title, project.category, ...project.tech],
+  image: project.preview,
+  imageAlt: project.previewAlt,
   schemaType: "WebPage",
+}));
+
+const serviceRoutes = services.map((service) => ({
+  path: servicePath(service),
+  title: service.metaTitle,
+  h1: service.title,
+  description: service.metaDescription,
+  keywords: service.keywords,
+  breadcrumbLabel: service.name,
+  schemaType: "WebPage",
+  extraSchema: [serviceSchema(service, siteUrl)],
 }));
 
 const routes = [
   {
     path: "/",
-    title: "Aditaya Kumar Mishra Portfolio",
-    fullTitle: "Aditaya Kumar Mishra Portfolio | Web Developer & Full Stack MERN Developer",
-    description:
-      "Aditaya Kumar Mishra is a Web Developer and Full Stack MERN Developer in Bangalore, building React, Node.js and MongoDB web apps. See projects and get in touch.",
-    keywords: ["Aditaya", "Aditya", "Aditaya portfolio", "Aditaya Kumar Mishra portfolio", "Aditaya full stack developer", "adityamishra52 portfolio", "Aditaya web developer", "Aditaya Kumar Mishra web developer", "Aditaya Kumar Mishra full stack developer", "Aditaya Mishra", "Aditaya Kumar"],
+    ...pageMeta["/"],
+    h1: authorName,
     schemaType: ["WebPage", "ProfilePage"],
     mainEntity: personEntity,
   },
   {
     path: "/about",
-    title: "About Aditaya Kumar Mishra",
-    description:
-      "About Aditaya Kumar Mishra, also known as Aditaya, Aditaya Mishra, Aditaya Kumar and Aditya Mishra. Web Developer and Full Stack Developer focused on React, TanStack Query, Node.js, Python, FastAPI, MongoDB, Supabase, AI web apps, SEO, testing, and modern product delivery.",
-    keywords: ["About Aditaya", "Aditaya Mishra about", "Aditya Mishra about", "Aditaya Kumar Mishra bio", "Aditaya developer profile", "Who is Aditaya Kumar Mishra", "Aditaya Kumar Mishra web developer", "Aditaya Kumar Mishra full stack developer", "Aditaya Kumar Mishra profiles"],
+    ...pageMeta["/about"],
     schemaType: ["AboutPage", "ProfilePage"],
     mainEntity: personEntity,
     noscriptBody: `
         <h2>Who is Aditaya Kumar Mishra?</h2>
-        <p>Aditaya Kumar Mishra (also written Aditaya Mishra, Aditaya Kumar, Aditaya K. Mishra, A. K. Mishra; GitHub: adityamishra52) is a Web Developer and Full Stack Developer (MERN: MongoDB, Express.js, React, Node.js) from Bangalore, Karnataka, India. Website Testing &amp; SEO Executive at Manuscript Technomedia LLP, B.Tech in Computer Science &amp; Engineering from Jharkhand University of Technology, Editor-in-Chief of the Journal of AI, Software &amp; Web Technologies (JAISW), and author of the novel The Thread Between Us.</p>`,
+        <p>Aditaya Kumar Mishra (A. Mishra on research papers; GitHub: adityamishra52) is a Web Developer and Full Stack Developer (MERN: MongoDB, Express.js, React, Node.js) from Bangalore, Karnataka, India. Website Testing &amp; SEO Executive at Manuscript Technomedia LLP, B.Tech in Computer Science &amp; Engineering from Jharkhand University of Technology, Editor-in-Chief of the Journal of AI, Software &amp; Web Technologies (JAISW), and author of the novel The Thread Between Us.</p>`,
   },
   {
     path: "/skills",
-    title: "Aditaya Skills",
-    description:
-      "Skills of Aditaya Kumar Mishra, Web Developer and Full Stack Developer, across React, Vite, TanStack Query, Tailwind CSS, Node.js, Express, Python, FastAPI, MongoDB, Supabase, Docker, AWS SES, polystore architecture, SEO, deployment, AI web app development, testing, and MERN projects.",
-    keywords: ["Aditaya skills", "Aditaya developer skills", "Aditaya React skills", "Aditaya MERN skills", "Aditaya SEO skills"],
+    ...pageMeta["/skills"],
     schemaType: "WebPage",
   },
   {
     path: "/projects",
-    title: "Aditaya Projects",
-    description:
-      "Featured projects by Aditaya Kumar Mishra, Web Developer and Full Stack Developer, including BoostPilot AI, ShopEase, SocialBot, OptiResume, Portfolio Builder, Care Contribution, CharityVibe, and Stock Market Prediction ML.",
-    keywords: ["Aditaya projects", "Aditaya portfolio projects", "Aditaya Kumar Mishra projects", "Aditaya MERN projects", "Aditaya AI projects"],
+    ...pageMeta["/projects"],
     schemaType: "WebPage",
   },
   ...projectRoutes,
   {
     path: "/gallery",
-    title: "Aditaya Project Gallery",
-    description:
-      "Aditaya Kumar Mishra (Web Developer and Full Stack Developer) project gallery with screenshots and previews from full stack MERN, AI, portfolio builder, donation, dashboard, and machine learning projects.",
-    keywords: ["Aditaya gallery", "Aditaya project screenshots", "Aditaya portfolio gallery", "Aditaya Kumar Mishra gallery", "adityamishra52 gallery"],
+    ...pageMeta["/gallery"],
     schemaType: "WebPage",
   },
   {
     path: "/experience",
-    title: "Aditaya Experience",
-    description:
-      "Work experience of Aditaya Kumar Mishra, Web Developer and Full Stack Developer, including Manuscript Technomedia LLP, website testing, SEO, React, Vite, Node.js, MongoDB, Vercel, and Render.",
-    keywords: ["Aditaya experience", "Aditaya work experience", "Aditaya Kumar Mishra experience", "Aditaya SEO executive", "Aditaya web developer experience"],
+    ...pageMeta["/experience"],
     schemaType: "WebPage",
   },
   {
     path: "/education",
-    title: "Aditaya Education",
-    description:
-      "Education details for Aditaya Kumar Mishra, Web Developer and Full Stack Developer: Computer Science and Engineering graduate with hands-on MERN, AI, SEO, and web development project experience.",
-    keywords: ["Aditaya education", "Aditaya Kumar Mishra education", "Aditaya computer science", "Aditaya CSE", "Aditaya academic profile"],
+    ...pageMeta["/education"],
     schemaType: "WebPage",
   },
   {
     path: "/publications",
-    title: "Publications, Editorial Board & Books",
-    description:
-      "Aditaya Kumar Mishra (ORCID 0009-0004-9922-6946), Web Developer and Full Stack Developer, is Editor-in-Chief of the Journal of AI, Software & Web Technologies (JAISW), a published researcher on Google Scholar, and Amazon author of the novel The Thread Between Us.",
-    keywords: [
-      "Aditaya publications",
-      "Aditaya Kumar Mishra publications",
-      "Aditaya Kumar Mishra Editor-in-Chief",
-      "JAISW Editor-in-Chief",
-      "Aditaya Kumar Mishra ORCID",
-      "0009-0004-9922-6946",
-      "Aditaya Kumar Mishra JAISW",
-      "Aditaya Kumar Mishra research paper",
-      "Aditaya Kumar Mishra book",
-      "Aditaya Kumar Mishra author",
-      "The Thread Between Us Aditaya Kumar Mishra",
-      "Browser-First E-mail Extraction Service",
-      "Aditaya Kumar Mishra Amazon author",
-      "Aditaya Kumar Mishra author page",
-      "Aditaya Kumar Mishra Publynk",
-      "Aditaya Mishra Google Scholar",
-      "Aditaya Mishra ORCID",
-    ],
+    ...pageMeta["/publications"],
     schemaType: "CollectionPage",
     extraSchema: [
       {
@@ -451,29 +236,29 @@ const routes = [
   },
   {
     path: "/contact",
-    title: "Contact Aditaya",
-    description:
-      "Contact Aditaya Kumar Mishra (Aditaya Mishra, adityamishra52), Web Developer and Full Stack Developer, for messages, collaboration ideas, portfolio questions, web development, SEO, and project discussions. LinkedIn, GitHub, Google Scholar, ORCID, Amazon Author and Publynk profiles.",
-    keywords: ["Contact Aditaya", "Aditaya contact", "Aditaya Kumar Mishra contact", "Aditaya email", "adityamishra52 contact", "Aditaya Kumar Mishra LinkedIn", "Aditaya Kumar Mishra profiles", "Contact web developer", "Contact full stack developer"],
+    ...pageMeta["/contact"],
     schemaType: "ContactPage",
   },
   {
     path: "/hire-me",
-    title: "Hire Aditaya",
-    description:
-      "Hire Aditaya Kumar Mishra, Web Developer and Full Stack MERN Developer, to build fast, modern, SEO-ready web apps, dashboards, portfolio websites, AI tools, and premium business websites.",
-    keywords: ["Hire Aditaya", "Hire Aditaya Kumar Mishra", "Aditaya freelance developer", "Aditaya MERN developer hire", "Aditaya web developer hire"],
+    ...pageMeta["/hire-me"],
+    h1: "Tell me what you want to build",
     schemaType: "WebPage",
   },
 ];
 
 routes.push(
   {
+    path: "/services",
+    ...pageMeta["/services"],
+    h1: servicesPage.title,
+    schemaType: "WebPage",
+    extraSchema: [serviceListSchema(siteUrl)],
+  },
+  ...serviceRoutes,
+  {
     path: "/articles",
-    title: "Articles on Web Development and SEO",
-    description:
-      "Practical articles by Aditaya Kumar Mishra, Web Developer and Full Stack Developer, on React, Vite, technical SEO and getting found online.",
-    keywords: ["Aditaya Kumar Mishra articles", "Aditaya Kumar Mishra blog", "React SEO", "Vite SEO", "technical SEO"],
+    ...pageMeta["/articles"],
     schemaType: "CollectionPage",
   },
   ...articles.map((article) => ({
@@ -516,14 +301,14 @@ const routeLabel = (segment) =>
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 
-const buildBreadcrumb = (routePath, url) => {
+const buildBreadcrumb = (routePath, url, label) => {
   const segments = routePath === "/" ? [] : routePath.split("/").filter(Boolean);
   const items = [
     { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
     ...segments.map((segment, index) => ({
       "@type": "ListItem",
       position: index + 2,
-      name: routeLabel(segment),
+      name: label && index === segments.length - 1 ? label : routeLabel(segment),
       item: `${siteUrl}/${segments.slice(0, index + 1).join("/")}`,
     })),
   ];
@@ -561,8 +346,32 @@ const experienceHtml = experiences
   .join("");
 const section = (title, items) => (items?.length ? `<h2>${title}</h2>${listHtml(items)}` : "");
 
+const nextStepsHtml = listHtml(
+  nextSteps.map((item) => `${item.title}. ${item.text}`),
+  "ol"
+);
+const quoteLink = `<p><a href="/hire-me">Get a free quote</a></p>`;
+const priceText = (service) => (service.startingPrice ? `${formatPrice(service)}: ${service.priceCovers}` : "");
+const serviceList = linkList(services.map((item) => ({ href: servicePath(item), title: item.name, description: item.card })));
+const proofHtml = (item) => {
+  const project = projects.find((entry) => entry.slug === item.project);
+  return `<li><a href="${project ? `/projects/${project.slug}` : item.href}">${escapeHtml(item.title || project.title)}</a>: ${escapeHtml(item.text)}</li>`;
+};
+const serviceHtml = (service) =>
+  [
+    `<p>${escapeHtml(service.summary)}</p>`,
+    ...service.intro.map((text) => `<p>${escapeHtml(text)}</p>`),
+    `<h2>Price</h2>${service.startingPrice ? `<p>${escapeHtml(priceText(service))}</p>` : ""}${service.timeline ? `<p>Usual timeline: ${escapeHtml(service.timeline)}</p>` : ""}<p>${escapeHtml(service.startingPrice ? PRICE_NOTE : QUOTE_NOTE)}</p>${quoteLink}`,
+    section(service.includesTitle, service.includes.map((item) => `${item.title}: ${item.text}`)),
+    `<h2>${escapeHtml(service.extra.title)}</h2><p>${escapeHtml(service.extra.text)}</p>${listHtml(service.extra.items)}`,
+    `<h2>${escapeHtml(service.proofTitle)}</h2><p>My own work, not client projects.</p><ul>${service.proof.map(proofHtml).join("")}</ul>`,
+    `<h2>How the work starts</h2>${nextStepsHtml}`,
+    `<h2>Common questions</h2>${service.faqs.map((faq) => `<h3>${escapeHtml(faq.q)}</h3><p>${escapeHtml(faq.a)}</p>`).join("")}`,
+    `<h2>Other services</h2>${serviceList}`,
+  ].join("\n        ");
+
 const pageText = {
-  "/": `<p>${escapeHtml(profile.intro)}</p><h2>Projects</h2>${projectList}<h2>Articles</h2>${articleList}`,
+  "/": `<p>I build websites, online stores and custom software for businesses.</p><p>${escapeHtml(profile.intro)}</p>${quoteLink}<h2>What I can build for your business</h2>${serviceList}<h2>Projects</h2>${projectList}<h2>Articles</h2>${articleList}`,
   "/about": `<h2>Professional timeline</h2>${professionalProfile.timeline
     .map((item) => `<p>${escapeHtml(`${item.period}: ${item.title}, ${item.company}. ${item.detail}`)}</p>`)
     .join("")}`,
@@ -571,10 +380,13 @@ const pageText = {
   "/experience": experienceHtml,
   "/education": education.map((item) => `<h2>${escapeHtml(item.degree)}</h2><p>${escapeHtml(item.school)}, ${escapeHtml(item.detail)}</p>`).join(""),
   "/articles": articleList,
-  "/hire-me": `<h2>What I build</h2>${listHtml(projectTypes.map((type) => `${type.label}: ${type.hint}`))}<h2>What happens after you send a request</h2>${listHtml(
-    nextSteps.map((item) => `${item.title}. ${item.text}`),
-    "ol"
-  )}`,
+  "/hire-me": `<h2>What I build</h2>${listHtml(projectTypes.map((type) => `${type.label}: ${type.hint}`))}<h2>What happens after you send it</h2>${nextStepsHtml}`,
+  "/services": `<p>${escapeHtml(servicesPage.summary)}</p><h2>Services</h2>${linkList(
+    services.map((item) => ({ href: servicePath(item), title: item.name, description: [item.card, priceText(item)].filter(Boolean).join(" ") }))
+  )}<p>${escapeHtml(services.some((item) => item.startingPrice) ? PRICE_NOTE : QUOTE_NOTE)}</p><h2>${escapeHtml(servicesPage.chooserTitle)}</h2>${linkList(
+    servicesPage.chooser.map((item) => ({ href: `/services/${item.slug}`, title: getServiceBySlug(item.slug).name, description: item.need }))
+  )}<h2>How it works, whichever you choose</h2>${nextStepsHtml}${quoteLink}`,
+  ...Object.fromEntries(services.map((item) => [servicePath(item), serviceHtml(item)])),
   ...Object.fromEntries(articles.map((article) => [`/articles/${article.slug}`, article.blocks.map(blockHtml).join("\n        ")])),
   ...Object.fromEntries(
     projects.map((item) => [
@@ -608,7 +420,7 @@ const setAlternateHref = (html, hreflangValue, value) => {
 function renderRouteHtml(baseHtml, route) {
   const url = absoluteUrl(route.path);
   const fullTitle = route.fullTitle || `${route.title} | ${authorName}`;
-  const keywordText = [...new Set([...baseKeywords, ...(route.keywords || [])])].join(", ");
+  const keywordText = [...new Set([...seoKeywords, ...(route.keywords || [])])].join(", ");
   // Link previews cannot show SVG, so a page that only has the placeholder uses the share card.
   const imageUrl = absoluteUrl(!route.image || route.image.endsWith(".svg") ? "/share-card.jpg" : route.image);
   const imageAlt = route.imageAlt || `${authorName}, Web Developer and Full Stack Developer`;
@@ -661,7 +473,6 @@ function renderRouteHtml(baseHtml, route) {
         url,
         name: fullTitle,
         headline: fullTitle,
-        alternateName: alternateNames,
         description: route.description,
         isPartOf: { "@id": `${siteUrl}/#website` },
         about: { "@id": `${siteUrl}/#person` },
@@ -673,7 +484,7 @@ function renderRouteHtml(baseHtml, route) {
         inLanguage: "en-IN",
         ...(route.mainEntity ? { mainEntity: route.mainEntity } : {}),
       },
-      buildBreadcrumb(route.path, url),
+      buildBreadcrumb(route.path, url, route.breadcrumbLabel),
       ...(route.extraSchema || []),
     ],
   };
@@ -685,7 +496,7 @@ function renderRouteHtml(baseHtml, route) {
     /<noscript>[\s\S]*?<\/noscript>/,
     `<noscript>
       <main>
-        <h1>${escapeHtml(fullTitle)}</h1>
+        <h1>${escapeHtml(route.h1 || route.title || fullTitle)}</h1>
         <p>${escapeHtml(route.description)}</p>${route.noscriptBody || ""}
         ${pageText[route.path] || ""}
         <p><img src="/aditaya-kumar-mishra.jpg" alt="Aditaya Kumar Mishra, Web Developer and Full Stack Developer" width="512" height="512" /></p>

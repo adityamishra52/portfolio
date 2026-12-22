@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { FiArrowRight } from "react-icons/fi";
 import SEO from "../components/SEO";
+import { pageMeta } from "../data/pageMeta";
 import { articles, readingMinutes } from "../data/articles";
 import { trackEvent } from "../lib/analytics";
 
@@ -10,12 +11,7 @@ export const formatDate = (date) =>
 function Articles() {
   return (
     <>
-      <SEO
-        title="Articles on Web Development and SEO"
-        path="/articles"
-        description="Practical articles by Aditaya Kumar Mishra, Web Developer and Full Stack Developer, on React, Vite, technical SEO and getting found online."
-        keywords={["Aditaya Kumar Mishra articles", "Aditaya Kumar Mishra blog", "React SEO", "Vite SEO", "technical SEO"]}
-      />
+      <SEO {...pageMeta["/articles"]} path="/articles" />
       <section className="page-section">
         <div className="section-heading">
           <span className="eyebrow">Articles</span>

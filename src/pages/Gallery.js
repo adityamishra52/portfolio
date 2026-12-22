@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import Lightbox from "../components/Lightbox";
 import ProjectImage from "../components/ProjectImage";
 import SEO from "../components/SEO";
+import { pageMeta } from "../data/pageMeta";
 import { projects } from "../data/projects";
 
 export default function Gallery() {
@@ -16,12 +17,7 @@ export default function Gallery() {
 
   return (
     <>
-      <SEO
-        title="Aditaya Project Gallery"
-        path="/gallery"
-        description="Aditaya Kumar Mishra (Web Developer and Full Stack Developer) project gallery with screenshots and previews from full stack MERN, AI, portfolio builder, donation, dashboard, and machine learning projects."
-        keywords={["Aditaya gallery", "Aditaya project screenshots", "Aditaya portfolio gallery", "Aditaya Kumar Mishra gallery", "adityamishra52 gallery"]}
-      />
+      <SEO {...pageMeta["/gallery"]} path="/gallery" />
       <section className="page-section">
         <div className="section-heading">
           <span className="eyebrow">Project Gallery</span>

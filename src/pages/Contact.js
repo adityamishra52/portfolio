@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { FiArrowRight, FiCheckCircle, FiCopy, FiHelpCircle, FiMail, FiMessageSquare, FiPhone, FiSend, FiUsers } from "react-icons/fi";
 import SEO from "../components/SEO";
+import { pageMeta } from "../data/pageMeta";
 import { profile } from "../data/portfolio";
 import { SocialProfileCards } from "../components/SocialProfiles";
 import { saveContactMessage } from "../utils/storage";
@@ -185,12 +186,7 @@ function Contact() {
 
   return (
     <>
-      <SEO
-        title="Contact Aditaya"
-        path="/contact"
-        description="Contact Aditaya Kumar Mishra (Aditaya Mishra, adityamishra52), Web Developer and Full Stack Developer, for messages, collaboration ideas, portfolio questions, web development, SEO, and project discussions. LinkedIn, GitHub, Google Scholar, ORCID, Amazon Author and Publynk profiles."
-        keywords={["Contact Aditaya", "Aditaya contact", "Aditaya Kumar Mishra contact", "Aditaya email", "adityamishra52 contact", "Aditaya Kumar Mishra LinkedIn", "Aditaya Kumar Mishra profiles", "Contact web developer", "Contact full stack developer"]}
-      />
+      <SEO {...pageMeta["/contact"]} path="/contact" />
       <section className="page-section">
         <div className="grid gap-8 2xl:grid-cols-[0.96fr_1.04fr]">
           <motion.div className="space-y-8" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>

@@ -104,7 +104,7 @@ export const articles = [
     slug: "react-vite-seo-prerender-meta-tags",
     title: "Why Google treats every page of your React app as the homepage",
     description:
-      "A React and Vite single-page app sends the same HTML for every address, so canonical tags and link previews go wrong. A short post-build script fixes it without moving to a server-rendered framework.",
+      "A React and Vite app sends the same HTML for every address, which breaks canonical tags and link previews. A short post-build script fixes it.",
     date: "2026-12-19",
     image: "/articles/react-vite-seo-prerender-meta-tags.jpg",
     topics: ["React", "Vite", "Technical SEO"],
