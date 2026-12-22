@@ -19,7 +19,7 @@ function Navbar({ theme, onThemeToggle }) {
   // Desktop links draw the active background as a shared-layout pill so it
   // slides between items instead of snapping.
   const desktopLinkClass = ({ isActive }) =>
-    `relative isolate inline-flex min-h-11 items-center rounded-full px-2.5 py-2 text-sm font-semibold transition-colors ${
+    `relative isolate inline-flex min-h-11 items-center rounded-full px-2 py-2 text-sm font-semibold transition-colors ${
       isActive ? "text-white dark:text-slate-950" : inactiveLinkClass
     }`;
 
@@ -42,7 +42,7 @@ function Navbar({ theme, onThemeToggle }) {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-1 xl:flex">
+        <div className="hidden items-center gap-0.5 xl:flex">
           {navItems.map((item) => (
             <NavLink key={item.to} to={item.to} className={desktopLinkClass} onClick={() => trackEvent("Navigation", "Menu Click", item.label)}>
               {({ isActive }) => (

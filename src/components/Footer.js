@@ -4,6 +4,7 @@ import { FiArrowUp, FiMail, FiPhone } from "react-icons/fi";
 import { motion } from "framer-motion";
 import { navItems, profile, socialProfiles } from "../data/portfolio";
 import { projects } from "../data/projects";
+import { servicePath, services } from "../data/services";
 import { trackEvent } from "../lib/analytics";
 import { SocialProfileLinks, socialIcons } from "./SocialProfiles";
 
@@ -53,7 +54,7 @@ function Footer() {
           <div className="pointer-events-none absolute -right-24 -top-24 -z-10 h-64 w-64 rounded-full bg-teal-400/10 blur-3xl dark:bg-teal-400/10" />
 
           {/* Main content grid */}
-          <div className="grid gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
+          <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-[1.2fr_1fr_1.1fr_.8fr]">
             {/* Brand section */}
             <motion.div variants={itemVariants}>
               <div className="mb-6 flex items-center gap-4">
@@ -84,6 +85,23 @@ function Footer() {
                     onClick={() => trackEvent("Navigation", "Menu Click", `Footer:${item.label}`)}
                   >
                     {item.label}
+                  </Link>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Services */}
+            <motion.div variants={itemVariants}>
+              <h3 className="footer-title">Services</h3>
+              <div className="grid gap-1">
+                {services.map((service) => (
+                  <Link
+                    className="footer-link"
+                    key={service.slug}
+                    to={servicePath(service)}
+                    onClick={() => trackEvent("Services", "Service Click", `Footer:${service.slug}`)}
+                  >
+                    {service.name}
                   </Link>
                 ))}
               </div>

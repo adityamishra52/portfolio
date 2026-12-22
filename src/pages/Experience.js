@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import SEO from "../components/SEO";
+import { pageMeta } from "../data/pageMeta";
 import { experiences } from "../data/portfolio";
 
 function Experience() {
@@ -25,12 +26,7 @@ function Experience() {
 
   return (
     <>
-      <SEO
-        title="Aditaya Experience"
-        path="/experience"
-        description="Work experience of Aditaya Kumar Mishra, Web Developer and Full Stack Developer, including Manuscript Technomedia LLP, website testing, SEO, React, Vite, Node.js, MongoDB, Vercel, and Render."
-        keywords={["Aditaya experience", "Aditaya work experience", "Aditaya Kumar Mishra experience", "Aditaya SEO executive", "Aditaya web developer experience"]}
-      />
+      <SEO {...pageMeta["/experience"]} path="/experience" />
       <section className="page-section">
         <div className="section-heading">
           <span className="eyebrow">Work Experience</span>

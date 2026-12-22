@@ -14,6 +14,7 @@ import {
 import SEO from "../components/SEO";
 import CountUp from "../components/CountUp";
 import { EASE_OUT } from "../components/Reveal";
+import { pageMeta } from "../data/pageMeta";
 import { education, profile, professionalProfile, scholarlyProfile } from "../data/portfolio";
 import { SocialProfileCards } from "../components/SocialProfiles";
 
@@ -44,7 +45,7 @@ const infoCards = [
 const quickFacts = [
   {
     label: "Name",
-    value: `${profile.name} (also written Aditaya Mishra, Aditaya Kumar, Aditaya K. Mishra, A. K. Mishra; GitHub: adityamishra52)`,
+    value: `${profile.name} (A. Mishra on research papers; GitHub: adityamishra52)`,
   },
   {
     label: "Profession",
@@ -74,12 +75,7 @@ function Counter({ value, suffix, label }) {
 function About() {
   return (
     <>
-      <SEO
-        title="About Aditaya Kumar Mishra"
-        path="/about"
-        description="About Aditaya Kumar Mishra, also known as Aditaya, Aditaya Mishra, Aditaya Kumar and Aditya Mishra. Web Developer and Full Stack Developer focused on React, TanStack Query, Node.js, Python, FastAPI, MongoDB, Supabase, AI web apps, SEO, testing, and modern product delivery."
-        keywords={["About Aditaya", "Aditaya Mishra about", "Aditya Mishra about", "Aditaya Kumar Mishra bio", "Aditaya developer profile", "Who is Aditaya Kumar Mishra", "Aditaya Kumar Mishra web developer", "Aditaya Kumar Mishra full stack developer", "Aditaya Kumar Mishra profiles"]}
-      />
+      <SEO {...pageMeta["/about"]} path="/about" />
       <section className="page-section">
         <motion.div
           className="grid gap-8 xl:grid-cols-[0.86fr_1.14fr]"

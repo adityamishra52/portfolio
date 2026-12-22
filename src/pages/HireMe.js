@@ -6,6 +6,7 @@ import SEO from "../components/SEO";
 import { BriefCard, ProofCard } from "../components/hire/HireAside";
 import { ContactStep, DetailsStep, FeaturesStep, PlanStep, ProjectStep, ReviewStep, RoleStep, stepHeadings } from "../components/hire/HireSteps";
 import TrackRequest from "../components/hire/TrackRequest";
+import { pageMeta } from "../data/pageMeta";
 import { buildPayload, emptyContact, getBriefRows, getSteps, nextSteps, validateStep } from "../data/hireFlow";
 import { profile } from "../data/portfolio";
 import { trackEvent } from "../lib/analytics";
@@ -218,12 +219,7 @@ function HireMe() {
 
   return (
     <>
-      <SEO
-        title="Hire Aditaya"
-        path="/hire-me"
-        description="Hire Aditaya Kumar Mishra, Web Developer and Full Stack MERN Developer, to build fast, modern, SEO-ready web apps, dashboards, portfolio websites, AI tools, and premium business websites."
-        keywords={["Hire Aditaya", "Hire Aditaya Kumar Mishra", "Aditaya freelance developer", "Aditaya MERN developer hire", "Aditaya web developer hire"]}
-      />
+      <SEO {...pageMeta["/hire-me"]} path="/hire-me" />
       <section className="mx-auto w-[min(1220px,calc(100%-24px))] min-w-0 pb-20 pt-10 sm:pt-14">
         <header className="max-w-3xl">
           <h1 className="text-balance text-4xl font-black leading-tight text-slate-950 dark:text-white sm:text-5xl">Tell me what you want to build</h1>

@@ -1,9 +1,9 @@
 import { useEffect, useMemo } from "react";
 import { useLocation } from "react-router-dom";
 import { profile, sameAsProfiles, seoKeywords, siteUrl } from "../data/portfolio";
+import { pageMeta } from "../data/pageMeta";
 
-const defaultDescription =
-  "Aditaya Kumar Mishra is a Web Developer and Full Stack MERN Developer in Bangalore, building React, Node.js and MongoDB web apps. See projects and get in touch.";
+const defaultDescription = pageMeta["/"].description;
 
 const aliasText = profile.aliases.join(", ");
 
@@ -46,7 +46,8 @@ const routeLabel = (segment) =>
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 
-const buildBreadcrumb = (path) => {
+// `label` replaces the last crumb's name when the address alone does not read well.
+const buildBreadcrumb = (path, label) => {
   const normalizedPath = normalizePath(path);
   const segments = normalizedPath === "/" ? [] : normalizedPath.split("/").filter(Boolean);
   const items = [
@@ -59,7 +60,7 @@ const buildBreadcrumb = (path) => {
     ...segments.map((segment, index) => ({
       "@type": "ListItem",
       position: index + 2,
-      name: routeLabel(segment),
+      name: label && index === segments.length - 1 ? label : routeLabel(segment),
       item: `${siteUrl}/${segments.slice(0, index + 1).join("/")}`,
     })),
   ];
@@ -113,6 +114,7 @@ function SEO({
   image = "/share-card.jpg",
   imageAlt = "Aditaya Kumar Mishra, Web Developer and Full Stack Developer",
   jsonLd,
+  breadcrumbLabel,
   robots = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   type = "website",
 }) {
@@ -139,15 +141,6 @@ function SEO({
           url,
           name: fullTitle,
           headline: fullTitle,
-          alternateName: [
-            `${profile.name} Portfolio`,
-            "Aditaya Portfolio",
-            "Aditya Portfolio",
-            "Aditaya Mishra Portfolio",
-            "adityamishra52 portfolio",
-            "Aditaya Kumar Mishra Web Developer Portfolio",
-            "Aditaya Kumar Mishra Full Stack Developer Portfolio",
-          ],
           description,
           isPartOf: { "@id": `${siteUrl}/#website` },
           about: { "@id": `${siteUrl}/#person` },
@@ -162,11 +155,11 @@ function SEO({
           inLanguage: "en-IN",
           ...(currentPath === "/" || currentPath === "/about" ? { mainEntity: personEntity } : {}),
         },
-        buildBreadcrumb(currentPath),
+        buildBreadcrumb(currentPath, breadcrumbLabel),
         ...extraGraph,
       ],
     };
-  }, [currentPath, description, fullTitle, imageUrl, jsonLd, keywordText, url]);
+  }, [breadcrumbLabel, currentPath, description, fullTitle, imageUrl, jsonLd, keywordText, url]);
 
   useEffect(() => {
     document.title = fullTitle;

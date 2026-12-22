@@ -21,6 +21,8 @@ const Publications = lazy(() => import("./pages/Publications"));
 const Articles = lazy(() => import("./pages/Articles"));
 const ArticleDetails = lazy(() => import("./pages/ArticleDetails"));
 const Contact = lazy(() => import("./pages/Contact"));
+const Services = lazy(() => import("./pages/Services"));
+const ServiceDetails = lazy(() => import("./pages/ServiceDetails"));
 const HireMe = lazy(() => import("./pages/HireMe"));
 const Admin = lazy(() => import("./pages/Admin"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -72,6 +74,8 @@ function AppShell({ theme, onThemeToggle }) {
               <Route path="/articles" element={<Articles />} />
               <Route path="/articles/:slug" element={<ArticleDetails />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/services/:slug" element={<ServiceDetails />} />
               <Route path="/hire-me" element={<HireMe />} />
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/admin-aditaya" element={<Admin />} />
