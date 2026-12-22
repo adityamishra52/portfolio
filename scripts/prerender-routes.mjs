@@ -33,7 +33,7 @@ const orcidId = "0009-0004-9922-6946";
 const orcidUrl = `https://orcid.org/${orcidId}`;
 const academicEmail = "editor@jaisw.org";
 // Official profiles of Aditaya Kumar Mishra (keep in sync with socialProfiles in src/data/portfolio.js).
-const linkedinUrl = "https://www.linkedin.com/in/aditayaKumarMishra";
+const linkedinUrl = "https://www.linkedin.com/in/aditayakumarmishra";
 const githubUrl = "https://github.com/adityamishra52";
 const scholarProfileUrl = "https://scholar.google.com/citations?user=rSF1vJkAAAAJ";
 const amazonAuthorUrl = "https://www.amazon.com/author/aditayakumarmishra";
@@ -48,7 +48,6 @@ const profileLinks = [
 ];
 const sameAsProfiles = [
   linkedinUrl,
-  "https://www.linkedin.com/in/aditaya-kumar-mishra",
   githubUrl,
   scholarProfileUrl,
   "https://scholar.google.com/citations?hl=en&user=rSF1vJkAAAAJ",
