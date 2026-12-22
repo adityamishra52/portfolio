@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import { profile, sameAsProfiles, seoKeywords, siteUrl } from "../data/portfolio";
 
 const defaultDescription =
-  "Aditaya Kumar Mishra portfolio, also searchable as Aditaya, Aditya, Aditaya Mishra, Aditaya Kumar, and adityamishra52. Web Developer and Full Stack MERN Developer building React, Vite, Node.js, MongoDB, AI web apps, SEO-ready websites, dashboards, and testing-focused products.";
+  "Aditaya Kumar Mishra is a Web Developer and Full Stack MERN Developer in Bangalore, building React, Node.js and MongoDB web apps. See projects and get in touch.";
 
 const aliasText = profile.aliases.join(", ");
 

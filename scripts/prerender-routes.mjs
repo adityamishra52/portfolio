@@ -288,7 +288,7 @@ const routes = [
     title: "Aditaya Kumar Mishra Portfolio",
     fullTitle: "Aditaya Kumar Mishra Portfolio | Web Developer & Full Stack MERN Developer",
     description:
-      "Aditaya Kumar Mishra portfolio, also searchable as Aditaya, Aditya, Aditaya Mishra, Aditaya Kumar, and adityamishra52. Web Developer and Full Stack MERN Developer building React, Vite, Node.js, MongoDB, AI web apps, SEO-ready websites, and modern web products.",
+      "Aditaya Kumar Mishra is a Web Developer and Full Stack MERN Developer in Bangalore, building React, Node.js and MongoDB web apps. See projects and get in touch.",
     keywords: ["Aditaya", "Aditya", "Aditaya portfolio", "Aditaya Kumar Mishra portfolio", "Aditaya full stack developer", "adityamishra52 portfolio", "Aditaya web developer", "Aditaya Kumar Mishra web developer", "Aditaya Kumar Mishra full stack developer", "Aditaya Mishra", "Aditaya Kumar"],
     schemaType: ["WebPage", "ProfilePage"],
     mainEntity: personEntity,

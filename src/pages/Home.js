@@ -69,7 +69,7 @@ function Home() {
         title="Aditaya Kumar Mishra Portfolio"
         fullTitle="Aditaya Kumar Mishra Portfolio | Web Developer & Full Stack MERN Developer"
         path="/"
-        description="Aditaya Kumar Mishra portfolio, also searchable as Aditaya, Aditya, Aditaya Mishra, Aditaya Kumar, and adityamishra52. Web Developer and Full Stack MERN Developer building React, Vite, Node.js, MongoDB, AI web apps, SEO-ready websites, and modern web products."
+        description="Aditaya Kumar Mishra is a Web Developer and Full Stack MERN Developer in Bangalore, building React, Node.js and MongoDB web apps. See projects and get in touch."
         keywords={[
           "Aditaya",
           "Aditya",
