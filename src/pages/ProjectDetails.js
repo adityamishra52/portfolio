@@ -325,12 +325,12 @@ function ProjectDetails() {
         </div>
 
         {(project.architecture?.length > 0 || project.problemSolved?.length > 0 || project.roadmap?.length > 0) && (
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          <div className={`mt-10 grid gap-6 ${project.roadmap?.length > 0 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
             {[
               { title: "Technical Architecture", items: project.architecture || [] },
               { title: "Problem Solved", items: project.problemSolved || [] },
               { title: "Future Roadmap", items: project.roadmap || [] },
-            ].map((section) => (
+            ].filter((section) => section.items.length > 0).map((section) => (
               <div className="glass-panel p-6" key={section.title}>
                 <h3 className="text-xl font-black text-slate-950 dark:text-white">{section.title}</h3>
                 <ul className="mt-4 grid gap-3">

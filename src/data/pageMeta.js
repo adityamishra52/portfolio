@@ -31,7 +31,7 @@ export const pageMeta = {
   "/projects": {
     title: "Web Development Projects and Case Studies",
     description:
-      "Eight projects by Aditaya Kumar Mishra, including the ShopEase online store, SocialBot, OptiResume and Care Contribution, with features and screenshots.",
+      "Nine projects by Aditaya Kumar Mishra, including the ShopEase online store, Toranoor invitations, SocialBot and OptiResume, with features and screenshots.",
     keywords: ["Aditaya Kumar Mishra projects", "MERN projects", "AI projects"],
   },
   "/gallery": {

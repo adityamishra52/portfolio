@@ -111,7 +111,7 @@ function Footer() {
             <motion.div variants={itemVariants}>
               <h3 className="footer-title">Featured Projects</h3>
               <div className="grid gap-1">
-                {projects.slice(0, 4).map((project) => (
+                {projects.slice(0, 5).map((project) => (
                   <Link
                     className="footer-link truncate"
                     key={project.slug}
