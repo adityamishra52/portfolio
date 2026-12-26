@@ -63,7 +63,7 @@ export function SocialProfileCards({ source = "About", className = "" }) {
                   {item.label}
                   <FiArrowUpRight className="text-sm opacity-60 transition group-hover:opacity-100" aria-hidden="true" />
                 </strong>
-                <span className="block break-words text-xs font-semibold text-slate-500 dark:text-slate-400">{item.handle}</span>
+                <span className="block [overflow-wrap:anywhere] text-xs font-semibold text-slate-500 dark:text-slate-400">{item.handle}</span>
                 <span className="block text-xs text-slate-500 dark:text-slate-400">{item.description}</span>
               </span>
             </a>
