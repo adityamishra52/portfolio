@@ -22,7 +22,7 @@ const { projects } = await loadData("projects.js");
 const { nextSteps, projectTypes } = await loadData("hireFlow.js");
 const { pageMeta } = await loadData("pageMeta.js");
 const { PRICE_NOTE, QUOTE_NOTE, formatPrice, getServiceBySlug, serviceListSchema, servicePath, serviceSchema, services, servicesPage } = await loadData("services.js");
-const { education, experiences, navItems, professionalProfile, profile, seoKeywords, skills } = await loadData("portfolio.js");
+const { education, experiences, navItems, professionalProfile, profile, sameAsProfiles, seoKeywords, skills, socialProfiles } = await loadData("portfolio.js");
 const distDir = path.join(__dirname, "..", "dist");
 const siteUrl = "https://aditaya-portfolio.vercel.app";
 const authorName = "Aditaya Kumar Mishra";
@@ -33,31 +33,16 @@ const scholarId = "rSF1vJkAAAAJ";
 const orcidId = "0009-0004-9922-6946";
 const orcidUrl = `https://orcid.org/${orcidId}`;
 const academicEmail = "editor@jaisw.org";
-// Official profiles of Aditaya Kumar Mishra (keep in sync with socialProfiles in src/data/portfolio.js).
-const linkedinUrl = "https://www.linkedin.com/in/aditayakumarmishra";
-const githubUrl = "https://github.com/adityamishra52";
-const scholarProfileUrl = "https://scholar.google.com/citations?user=rSF1vJkAAAAJ";
-const amazonAuthorUrl = "https://www.amazon.com/author/aditayakumarmishra";
-const publynkUrl = "https://www.publynk.com/aditayakumarmishra";
-const profileLinks = [
-  { label: "LinkedIn", text: "Aditaya Kumar Mishra", url: linkedinUrl },
-  { label: "GitHub", text: "adityamishra52", url: githubUrl },
-  { label: "Google Scholar", text: "Aditaya Kumar Mishra", url: scholarProfileUrl },
-  { label: "ORCID iD", text: "0009-0004-9922-6946", url: "https://orcid.org/0009-0004-9922-6946" },
-  { label: "Amazon Author Page", text: "Aditaya Kumar Mishra", url: amazonAuthorUrl },
-  { label: "Publynk", text: "Aditaya Kumar Mishra", url: publynkUrl },
-];
-const sameAsProfiles = [
-  linkedinUrl,
-  githubUrl,
-  scholarProfileUrl,
-  "https://scholar.google.com/citations?hl=en&user=rSF1vJkAAAAJ",
-  "https://orcid.org/0009-0004-9922-6946",
-  amazonAuthorUrl,
-  publynkUrl,
-  "https://www.amazon.in/dp/B0H4WSLB1D",
-  `${siteUrl}/`,
-];
+const amazonAuthorUrl = profile.amazonAuthor;
+const publynkUrl = profile.publynk;
+// Official profiles of Aditaya Kumar Mishra, from the same list as the React pages. Some read
+// differently here.
+const profileText = {
+  github: { text: "adityamishra52" },
+  orcid: { label: "ORCID iD", text: orcidId },
+  amazon: { label: "Amazon Author Page" },
+};
+const profileLinks = socialProfiles.map((item) => ({ text: authorName, ...item, ...profileText[item.key] }));
 const jobTitles = ["Full Stack Developer", "Web Developer", "Full Stack Web Developer", "MERN Stack Developer"];
 // The person this site is about, as the main entity of the home and about pages (ProfilePage).
 const personEntity = {
@@ -425,7 +410,10 @@ function renderRouteHtml(baseHtml, route) {
   const imageUrl = absoluteUrl(!route.image || route.image.endsWith(".svg") ? "/share-card.jpg" : route.image);
   const imageAlt = route.imageAlt || `${authorName}, Web Developer and Full Stack Developer`;
   const profileList = profileLinks
-    .map((item) => `<li>${escapeHtml(item.label)}: <a rel="me" href="${escapeAttr(item.url)}">${escapeHtml(item.text)}</a></li>`)
+    .map((item) => {
+      const attributes = item.rel ? `rel="${item.rel}" target="_blank" aria-label="${escapeAttr(item.ariaLabel)}"` : `rel="me"`;
+      return `<li>${escapeHtml(item.label)}: <a ${attributes} href="${escapeAttr(item.url)}">${escapeHtml(item.text)}</a></li>`;
+    })
     .join("\n          ");
 
   let html = baseHtml;

@@ -188,7 +188,7 @@ function Footer() {
                     className={socialButtonClass}
                     href={item.url}
                     target="_blank"
-                    rel="me noreferrer"
+                    rel={item.rel || "me noreferrer"}
                     onClick={() => trackEvent("Social", `${item.label} Click`, "Footer")}
                     aria-label={`Aditaya Kumar Mishra on ${item.label}`}
                     title={item.label}

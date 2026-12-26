@@ -19,14 +19,29 @@ export const profile = {
   amazonAuthor: "https://www.amazon.com/author/aditayakumarmishra",
   googleScholar: "https://scholar.google.com/citations?user=rSF1vJkAAAAJ",
   orcid: "https://orcid.org/0009-0004-9922-6946",
+  youtube: "https://www.youtube.com/@AditayaKumarMishra",
+  facebook: "https://www.facebook.com/profile.php?id=61597750575672",
+  instagram: "https://www.instagram.com/aditaya.kumar.mishra/",
   intro:
     "I am a full stack developer in Bangalore. I plan, design, build and launch the whole project myself, from the pages your customers see to the admin panel you use every day.",
 };
 
+// The newer entries of the list below: they carry their own link attributes.
+const socialMedia = (key, label, handle, description) => ({
+  key,
+  label,
+  handle,
+  url: profile[key],
+  description,
+  rel: "me noopener noreferrer",
+  ariaLabel: `${profile.name} on ${label}`,
+});
+
 // Official profiles of Aditaya Kumar Mishra on other sites. Shown in the footer, Contact,
 // About and Publications pages (with rel="me"), and used as schema.org "sameAs", so search
 // engines and AI assistants know these accounts belong to the same person as this portfolio.
-// Keep in sync with index.html, scripts/prerender-routes.mjs, public/llms.txt and public/humans.txt.
+// Keep in sync with index.html, public/llms.txt and public/humans.txt. scripts/prerender-routes.mjs
+// reads this list.
 export const socialProfiles = [
   { key: "linkedin", label: "LinkedIn", handle: "linkedin.com/in/aditayakumarmishra", url: profile.linkedin, description: "Professional profile: Web Developer and Full Stack Developer" },
   { key: "github", label: "GitHub", handle: "github.com/adityamishra52", url: profile.github, description: "Source code and open projects" },
@@ -34,6 +49,9 @@ export const socialProfiles = [
   { key: "orcid", label: "ORCID", handle: "ORCID iD: 0009-0004-9922-6946", url: profile.orcid, description: "Researcher identifier" },
   { key: "amazon", label: "Amazon Author", handle: "amazon.com/author/aditayakumarmishra", url: profile.amazonAuthor, description: "Books by Aditaya Kumar Mishra" },
   { key: "publynk", label: "Publynk", handle: "publynk.com/aditayakumarmishra", url: profile.publynk, description: "Author and publishing profile" },
+  socialMedia("youtube", "YouTube", "youtube.com/@AditayaKumarMishra", "Videos by Aditaya Kumar Mishra"),
+  socialMedia("facebook", "Facebook", "facebook.com/profile.php?id=61597750575672", "Posts and updates"),
+  socialMedia("instagram", "Instagram", "instagram.com/aditaya.kumar.mishra", "Photos and updates"),
 ];
 
 export const sameAsProfiles = [
@@ -44,6 +62,9 @@ export const sameAsProfiles = [
   profile.orcid,
   profile.amazonAuthor,
   profile.publynk,
+  profile.youtube,
+  profile.facebook,
+  profile.instagram,
   "https://www.amazon.in/dp/B0H4WSLB1D",
   "https://aditaya-portfolio.vercel.app/",
 ];

@@ -1,4 +1,4 @@
-import { FaAmazon, FaGithub, FaLinkedin, FaOrcid } from "react-icons/fa";
+import { FaAmazon, FaFacebook, FaGithub, FaInstagram, FaLinkedin, FaOrcid, FaYoutube } from "react-icons/fa";
 import { SiGooglescholar } from "react-icons/si";
 import { FiArrowUpRight, FiGlobe } from "react-icons/fi";
 import { socialProfiles } from "../data/portfolio";
@@ -11,6 +11,9 @@ export const socialIcons = {
   orcid: FaOrcid,
   amazon: FaAmazon,
   publynk: FiGlobe,
+  youtube: FaYoutube,
+  facebook: FaFacebook,
+  instagram: FaInstagram,
 };
 
 // rel="me" tells search engines and identity checkers that each linked profile belongs to the
@@ -18,7 +21,8 @@ export const socialIcons = {
 const linkProps = (item, source) => ({
   href: item.url,
   target: "_blank",
-  rel: "me noopener",
+  rel: item.rel || "me noopener",
+  "aria-label": item.ariaLabel,
   onClick: () => trackEvent("Social", `${item.label} Click`, source),
 });
 
